@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghiras - غراس</title>
+<style>
+/* Ghiras — Final calm version. Simple, sustainable, publish-ready. */
+:root{
+  --green:#16432e; --green-deep:#0f2e1f; --gold:#c9a24a; --gold-line:#d4af5a; --gold-soft:#fff9ea;
+  --ink:#1c2b2a; --muted:#5a6b68; --muted-2:#6a7a8a; --line:#dce6df; --line-soft:#e3ebe7;
+  --radius-card:20px; --radius-box:16px; --radius-btn:14px; --radius-pill:999px;
+  --shadow-card:0 10px 28px rgba(20,50,40,.07);
+  --shadow-soft:0 8px 22px rgba(20,50,40,.06);
+  --success-bg:#dcf3e6; --success-text:#16432e; --error-bg:#fde2e2; --error-text:#991b1b; --error-line:#b91c1c;
+  --bar-track:#e8e2d0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eaf2ec 0%,#f7f3e8 55%,#e8eef0 100%);min-height:100vh;color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:#e8c77a;color:var(--green-deep)}
+#page-home .session{display:none}
+#continueBtn{display:none!important}
+#footerNote{display:none!important}
+#page-home .progress{margin-top:2px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);padding:10px 12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #e3ebe7}
+.logo{flex:1;background:var(--green);color:#fff;border-radius:14px;padding:9px 11px;display:flex;gap:10px;align-items:center}
+.logo-mark{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.logo b{font-size:17px}.logo small{display:block;font-size:11px;opacity:.92}
+.lang{border:1px solid #d8e2de;background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;color:var(--green);white-space:nowrap}
+.wrap{max-width:540px;margin:0 auto;padding:10px 12px 108px}
+.session,.progress{background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:var(--radius-box);box-shadow:var(--shadow-soft)}
+.session{padding:12px;margin:8px 0}.session b{font-size:14px;color:var(--green)}.session p{font-size:12px;color:var(--muted);margin-top:2px}
+.srow{display:flex;gap:6px;margin-top:8px}.srow button{flex:1;border:1px solid var(--line);background:#fff;border-radius:var(--radius-pill);padding:9px 6px;font-weight:800;cursor:pointer;font-size:12px;color:var(--ink)}.srow button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.timer-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:7px;flex-wrap:wrap}.timer{font-size:12px;font-weight:800;color:#7a6a2a}.mini-reset{border:1px solid var(--gold-line);background:#fff9ea;color:#7a6a2a;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer}
+.progress{padding:12px;margin:8px 0}.progress b{font-size:13px;color:var(--green)}
+.bar{height:9px;background:var(--bar-track);border-radius:999px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af5a,#ecd28a);width:4%;transition:width .25s ease}
+.stars{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}.star{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e9edea;font-size:13px}.star.done{background:var(--gold-line);color:#fff}
+.journey{display:flex;gap:4px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.journey::-webkit-scrollbar{display:none}
+.journey-step{flex:1;min-width:62px;text-align:center;padding:7px 4px 6px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:11px;line-height:1.35;color:var(--muted-2)}
+.journey-step .num{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-size:11px;font-weight:800;background:#e9edea;color:var(--muted-2)}
+.journey-step.done{border-color:var(--gold-line);background:var(--gold-soft);color:var(--green)}.journey-step.done .num{background:var(--gold-line);color:#fff}
+.journey-step.current{border-color:var(--green);background:#fff;color:var(--green);box-shadow:0 4px 12px rgba(22,67,46,.08)}.journey-step.current .num{background:var(--green);color:#fff}
+.journey-arrow{align-self:center;color:var(--gold-line);font-size:11px;flex-shrink:0}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.95);border-radius:var(--radius-card);padding:18px;margin:10px 0;box-shadow:var(--shadow-card);min-height:265px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold-line),#e8c77a,var(--gold));opacity:.85}
+.card h2{font-size:36px;line-height:1.15;color:var(--green)}.card .mean{font-size:19px;margin-top:6px;color:#2e423e;font-weight:700;line-height:1.5}.card .pron{font-weight:800;color:#8a752e;margin-top:8px;font-size:17px}.card .wis{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.65}
+.eyebrow{font-size:12px;color:var(--muted-2);margin-top:26px;line-height:1.6}.eyebrow--tight{margin-top:0}
+.meta{font-size:12px;color:var(--muted-2);line-height:1.6}.muted{color:var(--muted)}
+.stack{margin-top:10px}.stack--sm{margin-top:8px}.stack--lg{margin-top:14px}
+.body-text{line-height:1.7}.note-chip{background:#f4f8f5;border-radius:12px;padding:10px;margin-top:8px;font-size:13px;line-height:1.7}
+.pocket-meta{color:var(--muted)}.pocket-actions{display:flex;gap:6px}
+.cert-line{margin-top:6px;color:var(--muted)}.cert-line--strong{margin-top:6px}
+.quiz-big{font-size:26px;line-height:1.3}.quiz-head{font-size:12px;color:var(--muted-2)}.quiz-title{margin-top:8px;line-height:1.3}.quiz-body{margin-top:10px;line-height:1.7}
+.sound-group{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;color:var(--green)}
+.speech-feedback{margin-top:10px;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;background:#f2f6f4;color:var(--green);display:none}.speech-feedback.show{display:block}.speech-feedback--ok{background:var(--success-bg);color:var(--success-text)}.speech-feedback--bad{background:var(--error-bg);color:var(--error-text)}
+.btn{border:0;border-radius:var(--radius-btn);padding:12px 14px;font-weight:800;cursor:pointer;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-gold{background:linear-gradient(180deg,#e8c77a,var(--gold));color:#1a2b12;width:100%}.btn-green{background:var(--green);color:#fff;flex:1}.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.row .btn{flex:1;min-width:88px}.btn--next{flex:1.45!important}.btn--back{flex:.9!important}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.6}
+.page{display:none}.page.active{display:block}
+.list{list-style:none}.list li{background:#fff;border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(20,50,40,.04)}
+.badge{background:var(--gold-line);color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}.badge.done{background:var(--green)}.badge.locked{background:#9aa8a4}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);margin:7px 0;background:#fff;font-size:14px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-line);border-color:var(--gold-line)}
+textarea{min-height:105px;resize:vertical}
+.quiz-opt{width:100%;text-align:start;padding:11px 14px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.quiz-opt.correct{background:#dcf3e6;border-color:var(--green);color:var(--green)}.quiz-opt.wrong{background:var(--error-bg);border-color:var(--error-line);color:var(--error-text)}
+.cert-box{border:2px dashed var(--gold);background:#fffdf7;border-radius:16px;padding:14px;margin-top:10px}.group-box{background:#f4f8f5;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line-soft);padding:8px;display:flex;gap:4px;max-width:540px;margin:0 auto;z-index:25}
+.nav button{flex:1;border:0;background:transparent;padding:10px 3px;border-radius:12px;font-weight:800;cursor:pointer;font-size:12px;color:var(--ink)}.nav button.active{background:var(--green);color:#fff}
+.story{line-height:1.9;font-size:15px}.story b{color:var(--green)}
+.toast{position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--green);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:all .25s ease;z-index:50;max-width:92%;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="top">
+  <div class="logo">
+    <div class="logo-mark">🌴</div>
+    <div><b id="brandTitle">Ghiras • غراس</b><small id="brandTag">اغرس ذاتك ليثمر وطنك</small></div>
+  </div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">EN | عربي النطق</button>
+</div>
+<div class="wrap">
+  <div id="page-home" class="page active">
+    <div class="session">
+      <b id="sessionTitle">مدة الجلسة — نحترم وقتك</b>
+      <p id="sessionDesc">اختر مدتك، نتوقف بلطف ونحفظ مكانك.</p>
+      <div class="srow">
+        <button id="s10" class="on" onclick="setSession(10,this)">10 دقائق • 1 كبسولة</button>
+        <button id="s20" onclick="setSession(20,this)">20 دقيقة • 2</button>
+        <button id="s30" onclick="setSession(30,this)">30 دقيقة • 3</button>
+      </div>
+      <div class="timer-bar">
+        <span class="timer" id="timerText">المتبقي: 10:00 • نحترم وقتك</span>
+        <button class="mini-reset" id="resetSessionBtn" onclick="resetCurrentSession()">↻ إعادة الجلسة</button>
+      </div>
+    </div>
+    <div class="progress">
+      <b id="progressText">أنت الآن في الكبسولة 1 — الكلمة 1 من 27</b>
+      <div class="journey" id="journeyBar"></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="stars" id="stars"></div>
+    </div>
+    <div class="card" id="mainCard"></div>
+    <div class="row">
+      <button class="btn btn-ghost btn--back" id="prevBtn" onclick="prevCard()">▶ عودة</button>
+      <button class="btn btn-ghost" id="pocketBtn" onclick="addPocket()">⭐ جيبي</button>
+      <button class="btn btn-gold btn--next" id="nextBtn" onclick="nextCard()">التالي ◀</button>
+    </div>
+    <div class="row">
+      <button class="btn btn-green" id="continueBtn" onclick="focusCurrentSpot()">أكمل من حيث توقفت</button>
+    </div>
+    <div id="storyActionsHome" style="display:none">
+      <div class="group-box">
+        <p class="small eyebrow--tight" id="groupHintHome">انسخ قصتك أولا، ثم انضم للمجموعة وسجلها بكاميرا هاتفك داخل واتساب. غراس لا يطلب الكاميرا.</p>
+        <div class="row">
+          <button class="btn btn-ghost" id="copyBtnHome" onclick="copyStory()">📋 نسخ قصتي وتقدمي</button>
+          <a class="btn btn-green" id="groupBtnHome" href="https://chat.whatsapp.com/G1QY6kpxpwr72oJW85nlTA" target="_blank" rel="noopener noreferrer">💬 مجموعة غراس</a>
+        </div>
+      </div>
+    </div>
+    <p class="small" id="footerNote">الاستمرار يصنع الأستاذ • 10 كبسولات • 270 كلمة • اختبار 10 أسئلة • قصتك في مجموعة غراس</p>
+  </div>
+  <div id="page-quiz" class="page">
+    <div class="card" id="quizCard"></div>
+    <button class="btn btn-ghost" style="width:100%" id="backFromQuizBtn" onclick="showPage('home',null)">▶ العودة للبطاقات</button>
+  </div>
+  <div id="page-note" class="page">
+    <div class="card">
+      <h3 id="noteHeading">✍️ كتابة ملخص الكبسولة</h3>
+      <p class="small stack--sm" style="text-align:start" id="noteHint">اكتب سطرا واحدا لما تعلمته في هذه الكبسولة لتترسخ وتنقلها لشخص واحد.</p>
+      <textarea id="capsuleNoteInput" placeholder="مثال: تعلمت اليوم كيف أبدأ بثبات وأشارك ما غرسته..."></textarea>
+      <div class="row">
+        <button class="btn btn-green" id="saveNoteBtn" onclick="saveCapsuleNote()">💾 حفظ وإنهاء الكبسولة</button>
+        <button class="btn btn-ghost" onclick="showPage('home',null)">↩ عودة</button>
+      </div>
+      <div id="savedNotesPreview" class="stack--lg"></div>
+    </div>
+  </div>
+  <div id="page-story" class="page">
+    <div class="card"><div class="story" id="storyBox"></div></div>
+    <div class="group-box">
+      <p class="small eyebrow--tight" id="groupHintStory">انسخ قصتك أولا، ثم انضم للمجموعة وسجلها بكاميرا هاتفك داخل واتساب. غراس لا يطلب الكاميرا.</p>
+      <div class="row">
+        <button class="btn btn-ghost" id="copyBtnStory" onclick="copyStory()">📋 نسخ قصتي وتقدمي</button>
+        <a class="btn btn-green" id="groupBtnStory" href="https://chat.whatsapp.com/G1QY6kpxpwr72oJW85nlTA" target="_blank" rel="noopener noreferrer">💬 مجموعة غراس</a>
+      </div>
+    </div>
+    <button class="btn btn-gold" id="storyNextBtn" onclick="showPage('note',null)">✍️ كتابة الكبسولة ▶</button>
+  </div>
+  <div id="page-pocket" class="page">
+    <h3 id="pocketHeading" class="stack--sm">جيبي</h3>
+    <ul class="list" id="pocketList"></ul>
+  </div>
+  <div id="page-capsules" class="page">
+    <h3 id="capsulesHeading" class="stack--sm">الكبسولات</h3>
+    <ul class="list" id="capsuleList"></ul>
+  </div>
+  <div id="page-settings" class="page">
+    <div class="card">
+      <h3 id="setHeading">الإعدادات</h3>
+      <label id="lblName">الاسم الأول فقط</label>
+      <input id="nameInput" placeholder="مثال: أمير">
+      <label id="lblCountry">الدولة</label>
+      <input id="countryInput" placeholder="مثال: اليمن">
+      <label id="lblJourney">رحلتي</label>
+      <select id="targetSelect" onchange="applyTargetSelect()">
+        <option value="en">الإنجليزية — مجانية</option>
+        <option value="zh">الصينية — مجانية</option>
+        <option value="es">الإسبانية — مدفوعة 🔒</option>
+        <option value="tr">التركية — مدفوعة 🔒</option>
+        <option value="fr">الفرنسية — مدفوعة 🔒</option>
+        <option value="pt">البرتغالية — مدفوعة 🔒</option>
+        <option value="it">الإيطالية — مدفوعة 🔒</option>
+        <option value="nl">الهولندية — مدفوعة 🔒</option>
+        <option value="ar-foreign">العربية للأجنبي — مدفوعة 🔒</option>
+      </select>
+      <div class="card" style="margin-top:10px">
+        <h3>اللغات المدفوعة — لشخص واحد وجهاز واحد</h3>
+        <p class="small">رمز جهازك: <b id="deviceCodeDisplay">—</b> • أرسله للإدارة على واتساب ليصلك رمز رخصة مرتبط بجهازك فقط.</p>
+        <label>رمز الرخصة</label>
+        <input id="licenseInput" placeholder="مثال: GHIRAS-AB12-XXXXXX">
+        <button class="btn btn-gold" onclick="activateLicense()">تفعيل الرخصة</button>
+        <p class="small" id="licenseMsg"></p>
+        <p class="small">التبديل بين المجانيتين حر. فتح لغة مدفوعة يحتاج رمز رخصة مرتبط بهذا الجهاز. لو أُعطي الرمز لجهاز آخر، سيُرفض لأن رمز الجهاز مختلف — ويبقى تقدمك محفوظا.</p>
+        <div id="paidList"></div>
+      </div>
+      <label id="lblSession">مدة الجلسة — نحترم وقتك</label>
+      <select id="sessionSelect" onchange="applySessionSelect()">
+        <option value="10">10 دقائق = 1 كبسولة</option>
+        <option value="20">20 دقيقة = 2 كبسولة</option>
+        <option value="30">30 دقيقة = 3 كبسولات</option>
+      </select>
+      <button class="btn btn-gold" id="saveSetBtn" onclick="saveSettings()">حفظ</button>
+      <p class="small" id="privacyMini">الاسم الأول فقط • لا اسم عائلة • لا مدرسة • لا عنوان • لا إيميل • لا كلمة سر</p>
+    </div>
+    <div class="card">
+      <h3 id="aboutTitle">من نحن</h3>
+      <p id="aboutText" class="body-text stack--sm">غراس يعلم لغة جديدة بغرسة واحدة ذكية في اليوم، في وقتك، حتى تروي قصتك وتُعلّمها لشخص واحد.</p>
+      <div class="row">
+        <a class="btn btn-green" id="waAdminBtn" href="https://wa.me/967775657914" target="_blank" rel="noopener noreferrer">💬 واتساب الإدارة (00967775657914)</a>
+        <a class="btn btn-ghost" id="fbPageBtn" href="https://www.facebook.com/share/1GhDA6DbD4/" target="_blank" rel="noopener noreferrer">📘 فيسبوك غراس</a>
+      </div>
+      <div class="row">
+        <a class="btn btn-gold" id="groupBtnSettings" href="https://chat.whatsapp.com/G1QY6kpxpwr72oJW85nlTA" target="_blank" rel="noopener noreferrer">💬 مجموعة غراس - سجل قصتك هنا</a>
+      </div>
+    </div>
+    <div class="card"><h3 id="servicesTitle">خدماتنا</h3><p id="servicesText" class="body-text stack--sm">10 كبسولات • 270 كلمة • اختبار 10 أسئلة • درب نطقك • قصتك في مجموعة غراس • شهادة • وكيل لشخص واحد</p></div>
+    <div class="card"><h3 id="privacyTitle">سياسة الخصوصية</h3><p id="privacyText" class="body-text stack--sm">الاسم الأول فقط. القصص في مجموعة غراس فقط. لا بيع بيانات، لا إعلانات داخل الغرسة.</p></div>
+    <div class="card"><h3 id="guideTitle">التعليمات</h3><p id="guideText" class="body-text stack--sm">الترتيب: 1 كلمة (27) → 2 جملتان → 3 اختبار 10 → 4 قصة → 5 وكيل غراس (اكتب سطرا وعلّم شخصا) → 6 شهادة بعد 10 كبسولات.</p></div>
+    <div class="card">
+      <h3 id="certTitle">الشهادة</h3>
+      <p id="certText" class="body-text stack--sm">بعد 10 كبسولات: الاسم الكامل + اسم الأب + اللقب + التاريخ + رقم الشهادة + توقيع الإدارة. الرقم يولد مرة واحدة ويحفظ.</p>
+      <div class="cert-box" id="certCardBox"></div>
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <button class="active" data-nav="home" onclick="showPage('home',this)">أكمل</button>
+  <button data-nav="pocket" onclick="showPage('pocket',this)">جيبي</button>
+  <button data-nav="settings" onclick="showPage('settings',this)">المزيد</button>
+</div>
+<script>
+const ADMIN_WHATSAPP_WA = "967775657914";
+const GROUP_URL = "https://chat.whatsapp.com/G1QY6kpxpwr72oJW85nlTA";
+const GHIRAS_FB_URL = "https://www.facebook.com/share/1GhDA6DbD4/";
+const capsuleThemes = [
+  {en:"Beginnings & Light", ar:"البدايات والنور"},
+  {en:"Daily Growth & Home", ar:"النمو اليومي والبيت"},
+  {en:"Action & Purpose", ar:"الفعل والغاية"},
+  {en:"Knowledge & Voice", ar:"المعرفة والصوت"},
+  {en:"Character & Trust", ar:"الأخلاق والثقة"},
+  {en:"Community & Service", ar:"المجتمع والخدمة"},
+  {en:"Patience & Steadfastness", ar:"الصبر والثبات"},
+  {en:"Vision & Planning", ar:"الرؤية والتخطيط"},
+  {en:"Leadership & Mentoring", ar:"القيادة والتمكين"},
+  {en:"Harvest & Legacy", ar:"الحصاد والأثر"}
+];
+const capsulesWords = [
+  [["Hello","مرحبا","هلو"],["Home","بيت","هوم"],["Water","ماء","ووتر"],["Book","كتاب","بوك"],["Sun","شمس","صن"],["Friend","صديق","فريند"],["School","مدرسة","سكول"],["Day","يوم","داي"],["Heart","قلب","هارت"],["Start","ابدأ","ستارت"],["Grow","انمو","غرو"],["Story","قصة","ستوري"],["Light","ضوء","لايت"],["Peace","سلام","بيس"],["Dream","حلم","دريم"],["Work","عمل","وورك"],["Hope","أمل","هوب"],["Life","حياة","لايف"],["Hand","يد","هاند"],["Voice","صوت","فويس"],["Word","كلمة","وورد"],["Way","طريق","واي"],["Time","وقت","تايم"],["Love","حب","لوف"],["Land","أرض","لاند"],["Seed","بذرة","سيد"],["Future","مستقبل","فيوتشر"]],
+  [["Morning","صباح","مورنينج"],["Evening","مساء","إيفنينج"],["Night","ليل","نايت"],["Family","عائلة","فاميلي"],["House","منزل","هاوس"],["Room","غرفة","روم"],["Door","باب","دور"],["Window","نافذة","ويندو"],["Table","طاولة","تيبل"],["Chair","كرسي","تشير"],["Food","طعام","فود"],["Bread","خبز","بريد"],["Rice","أرز","رايس"],["Tea","شاي","تي"],["Coffee","قهوة","كوفي"],["Clean","نظيف","كلين"],["Wash","اغسل","ووش"],["Sleep","نام","سليب"],["Wake","استيقظ","ويك"],["Cook","اطبخ","كوك"],["Eat","كل","إيت"],["Drink","اشرب","درينك"],["Help","ساعد","هيلب"],["Care","اهتم","كير"],["Safe","آمن","سيف"],["Daily","يومي","ديلي"],["Garden","حديقة","جاردن"]],
+  [["Do","افعل","دو"],["Make","اصنع","ميك"],["Go","اذهب","غو"],["Come","تعال","كم"],["Take","خذ","تيك"],["Give","أعط","غيف"],["Move","تحرك","موف"],["Build","ابن","بيلد"],["Create","أنشئ","كرييت"],["Change","غير","تشينج"],["Choose","اختر","تشوز"],["Decide","قرر","ديسايد"],["Try","حاول","تراي"],["Learn","تعلم","ليرن"],["Teach","علم","تيتش"],["Share","شارك","شير"],["Listen","استمع","ليسن"],["Speak","تكلم","سبيك"],["Ask","اسأل","آسك"],["Explain","اشرح","إكسبلين"],["Write","اكتب","رايت"],["Read","اقرأ","ريد"],["Think","فكر","ثينك"],["Plan","خطط","بلان"],["Act","تصرف","آكت"],["Goal","هدف","غول"],["Purpose","غاية","بيربوس"]],
+  [["Know","اعرف","نو"],["Knowledge","معرفة","نوليدج"],["Idea","فكرة","آيديا"],["Mind","عقل","مايند"],["Thought","فكرة","ثوت"],["Question","سؤال","كويستشن"],["Answer","إجابة","آنسر"],["Lesson","درس","ليسون"],["Study","دراسة","ستادي"],["Practice","تدرب","براكتس"],["Example","مثال","إكزامبل"],["Meaning","معنى","مينينج"],["Language","لغة","لانغويج"],["English","إنجليزية","إنجليش"],["Arabic","عربية","آرابيك"],["Pronunciation","نطق","برونانسييشن"],["Sound","صوت","ساوند"],["Clear","واضح","كلير"],["Correct","صحيح","كوريكت"],["Easy","سهل","إيزي"],["Hard","صعب","هارد"],["New","جديد","نيو"],["Old","قديم","أولد"],["First","أول","فيرست"],["Last","آخر","لاست"],["Next","التالي","نيكست"],["Every","كل","إيفري"]],
+  [["Honest","صادق","أونست"],["True","حقيقي","ترو"],["Kind","لطيف","كايند"],["Brave","شجاع","بريف"],["Calm","هادئ","كالم"],["Patient","صبور","بيشنت"],["Strong","قوي","سترونج"],["Gentle","لطيف","جينتل"],["Fair","عادل","فير"],["Respect","احترام","ريسبيكت"],["Trust","ثقة","تراست"],["Truth","حقيقة","تروث"],["Promise","وعد","بروميس"],["Duty","واجب","ديوتي"],["Honor","شرف","أونور"],["Value","قيمة","فاليو"],["Character","أخلاق","كاراكتر"],["Behavior","سلوك","بيهيفيور"],["Habit","عادة","هابيت"],["Responsibility","مسؤولية","ريسبونسيبيليتي"],["Effort","جهد","إيفورت"],["Courage","شجاعة","كوريج"],["Wisdom","حكمة","ويزدم"],["Good","جيد","غود"],["Better","أفضل","بيتر"],["Best","الأفضل","بيست"],["Smile","ابتسامة","سمايل"]],
+  [["People","ناس","بيبول"],["Community","مجتمع","كوميونتي"],["Neighbor","جار","نيبور"],["Team","فريق","تيم"],["Member","عضو","ميمبر"],["Leader","قائد","ليدر"],["Helper","مساعد","هيلبر"],["Partner","شريك","بارتنر"],["Guest","ضيف","غيست"],["Child","طفل","تشايلد"],["Mother","أم","ماذر"],["Father","أب","فاذر"],["Brother","أخ","براذر"],["Sister","أخت","سيستر"],["Teacher","معلم","تيتشر"],["Student","طالب","ستيودنت"],["Worker","عامل","ووركر"],["Doctor","طبيب","دكتور"],["Farmer","مزارع","فارمر"],["Seller","بائع","سيلر"],["Driver","سائق","درايفر"],["Writer","كاتب","رايتر"],["Customer","زبون","كاستمر"],["Service","خدمة","سيرفيس"],["Support","دعم","سبورت"],["Together","معا","توغيذر"],["Welcome","أهلا","ويلكم"]],
+  [["Wait","انتظر","ويت"],["Slow","بطيء","سلو"],["Steady","ثابت","ستيدي"],["Continue","واصل","كونتينيو"],["Keep","حافظ","كيب"],["Hold","امسك","هولد"],["Stay","ابق","ستاي"],["Stand","قف","ستاند"],["Walk","امش","ووك"],["Step","خطوة","ستيب"],["Fall","اسقط","فول"],["Rise","انهض","رايز"],["Begin","ابدأ","بيجين"],["End","انته","إند"],["Again","مرة أخرى","أغين"],["Always","دائما","أولويز"],["Never","أبدا","نيفر"],["Still","ما زال","ستيل"],["Yet","بعد","ييت"],["Soon","قريبا","سون"],["Later","لاحقا","ليتر"],["Today","اليوم","توداي"],["Yesterday","أمس","ييسترداي"],["Tomorrow","غدا","تومورو"],["Before","قبل","بيفور"],["After","بعد","آفتر"],["Now","الآن","ناو"]],
+  [["Vision","رؤية","فيجن"],["Strategy","استراتيجية","ستراتيجي"],["Picture","صورة","بيكتشر"],["Map","خريطة","ماب"],["Road","طريق","رود"],["Journey","رحلة","جورني"],["Destination","وجهة","ديستينيشن"],["Target","هدف","تارغت"],["Aim","قصد","إيم"],["Focus","تركيز","فوكس"],["Energy","طاقة","إنيرجي"],["Power","قوة","باور"],["Success","نجاح","سكسيس"],["Progress","تقدم","بروغريس"],["Result","نتيجة","ريزلت"],["Improvement","تحسين","إمبروفمنت"],["Level","مستوى","ليفل"],["Stage","مرحلة","ستيج"],["Order","نظام","أوردر"],["System","نظام","سيستم"],["Rule","قاعدة","رول"],["Method","طريقة","ميثود"],["Reason","سبب","ريزون"],["Cause","سبب","كوز"],["Effect","أثر","إيفيكت"],["Problem","مشكلة","بروبلم"],["Solution","حل","سوليوشن"]],
+  [["Lead","قد","ليد"],["Guide","أرشد","غايد"],["Mentor","وجه","مينتور"],["Coach","درب","كوتش"],["Inspire","ألهم","إنسباير"],["Motivate","حفز","موتيفيت"],["Encourage","شجع","إنكوريج"],["Empower","مكن","إمباور"],["Train","درب","ترين"],["Develop","طور","ديفيلوب"],["Follow","اتبع","فولو"],["Model","قدوة","موديل"],["Message","رسالة","ميسيج"],["Speech","خطاب","سبيتش"],["Talk","حديث","توك"],["Advice","نصيحة","أدفايس"],["Opinion","رأي","أوبينيون"],["View","وجهة نظر","فيو"],["Belief","اعتقاد","بيليف"],["Faith","إيمان","فيث"],["Deed","عمل","ديد"],["Mission","مهمة","ميشن"],["Role","دور","رول"],["Task","مهمة","تاسك"],["Job","وظيفة","جوب"],["Harmony","انسجام","هارموني"],["Justice","عدالة","جاستس"]],
+  [["Harvest","حصاد","هارفست"],["Fruit","ثمرة","فروت"],["Flower","زهرة","فلاور"],["Tree","شجرة","تري"],["Root","جذر","روت"],["Branch","فرع","برانش"],["Leaf","ورقة","ليف"],["Soil","تربة","سويل"],["Rain","مطر","رين"],["River","نهر","ريفير"],["Sea","بحر","سي"],["Mountain","جبل","ماونتين"],["Valley","وادي","فالي"],["Field","حقل","فيلد"],["Farm","مزرعة","فارم"],["Crop","محصول","كروب"],["Grain","حبة","غرين"],["Gold","ذهب","غولد"],["Gift","هدية","غيفت"],["Prize","جائزة","برايز"],["Glory","مجد","غلوري"],["Memory","ذكرى","ميموري"],["History","تاريخ","هيستوري"],["Heritage","تراث","هيريتج"],["Legacy","إرث","ليغاسي"],["Impact","أثر","إمباكت"],["Homeland","وطن","هوم لاند"]]
+];
+
+/* Phase 1 — Chinese for Arabs: data only, dormant until Phase 3. English unchanged. */
+const capsulesChineseWords = [[["你好", "مرحبا", "ني هاو"], ["家", "بيت", "جيا"], ["水", "ماء", "شوي"], ["书", "كتاب", "شو"], ["太阳", "شمس", "تاي يانغ"], ["朋友", "صديق", "بنغ يو"], ["学校", "مدرسة", "شويه شياو"], ["天", "يوم", "تيان"], ["心", "قلب", "شين"], ["开始", "ابدأ", "كاي شي"], ["成长", "انمو", "تشنغ تشانغ"], ["故事", "قصة", "غو شي"], ["光", "ضوء", "غوانغ"], ["和平", "سلام", "خه بينغ"], ["梦", "حلم", "منغ"], ["工作", "عمل", "غونغ تسو"], ["希望", "أمل", "شي وانغ"], ["生活", "حياة", "شنغ خوو"], ["手", "يد", "شو"], ["声音", "صوت", "شنغ يين"], ["词", "كلمة", "تسي"], ["路", "طريق", "لو"], ["时间", "وقت", "شي جيان"], ["爱", "حب", "آي"], ["土地", "أرض", "تو دي"], ["种子", "بذرة", "تشونغ تسي"], ["未来", "مستقبل", "وي لاي"]], [["早上", "صباح", "تساو شانغ"], ["晚上", "مساء", "وان شانغ"], ["夜晚", "ليل", "ييه وان"], ["家庭", "عائلة", "جيا تينغ"], ["房子", "منزل", "فانغ تسي"], ["房间", "غرفة", "فانغ جيان"], ["门", "باب", "من"], ["窗户", "نافذة", "تشوانغ خو"], ["桌子", "طاولة", "تشوو تسي"], ["椅子", "كرسي", "إي تسي"], ["食物", "طعام", "شي وو"], ["面包", "خبز", "ميان باو"], ["米饭", "أرز", "مي فان"], ["茶", "شاي", "تشا"], ["咖啡", "قهوة", "كا في"], ["干净", "نظيف", "غان جينغ"], ["洗", "اغسل", "شي"], ["睡觉", "نام", "شوي جياو"], ["起床", "استيقظ", "تشي تشوانغ"], ["做饭", "اطبخ", "تسو فان"], ["吃", "كل", "تشي"], ["喝", "اشرب", "خه"], ["帮助", "ساعد", "بانغ تشو"], ["关心", "اهتم", "غوان شين"], ["安全", "آمن", "آن تشوان"], ["每天", "يومي", "مي تيان"], ["花园", "حديقة", "خوا يوان"]], [["做", "افعل", "تسو"], ["制造", "اصنع", "تشي تساو"], ["去", "اذهب", "تشي"], ["来", "تعال", "لاي"], ["拿", "خذ", "نا"], ["给", "أعط", "غي"], ["动", "تحرك", "دونغ"], ["建造", "ابن", "جيان تساو"], ["创造", "أنشئ", "تشوانغ تساو"], ["改变", "غير", "غاي بيا"], ["选择", "اختر", "شوان تسي"], ["决定", "قرر", "جيويه دينغ"], ["尝试", "حاول", "تشانغ شي"], ["学习", "تعلم", "شويه شي"], ["教", "علم", "جياو"], ["分享", "شارك", "فن شيانغ"], ["听", "استمع", "تينغ"], ["说", "تكلم", "شوو"], ["问", "اسأل", "ون"], ["解释", "اشرح", "جيه شي"], ["写", "اكتب", "شيه"], ["读", "اقرأ", "دو"], ["想", "فكر", "شيانغ"], ["计划", "خطط", "جي خوا"], ["行动", "تصرف", "شينغ دونغ"], ["目标", "هدف", "مو بياو"], ["目的", "غاية", "مو دي"]], [["知道", "اعرف", "تشي داو"], ["知识", "معرفة", "تشي شي"], ["想法", "فكرة", "شيانغ فا"], ["头脑", "عقل", "تو ناو"], ["思想", "فكرة", "سي شيانغ"], ["问题", "سؤال", "ون تي"], ["答案", "إجابة", "دا آن"], ["课", "درس", "كه"], ["研读", "دراسة", "يان دو"], ["练习", "تدرب", "ليان شي"], ["例子", "مثال", "لي تسي"], ["意思", "معنى", "إي سي"], ["语言", "لغة", "يوي يان"], ["英语", "إنجليزية", "يينغ يوي"], ["阿拉伯语", "عربية", "آلا بو يوي"], ["发音", "نطق", "فا يين"], ["嗓音", "صوت", "سانغ يين"], ["清楚", "واضح", "تشينغ تشو"], ["正确", "صحيح", "تشنغ تشيويه"], ["容易", "سهل", "رونغ إي"], ["难", "صعب", "نان"], ["新", "جديد", "شين"], ["旧", "قديم", "جيو"], ["第一", "أول", "دي إي"], ["最后", "آخر", "تسوي خو"], ["下一个", "التالي", "شيا إي غه"], ["每一个", "كل", "مي إي غه"]], [["诚实", "صادق", "تشنغ شي"], ["真实", "حقيقي", "تشن شي"], ["善良", "لطيف", "شان ليانغ"], ["勇敢", "شجاع", "يونغ غان"], ["平静", "هادئ", "بينغ جينغ"], ["耐心", "صبور", "ناي شين"], ["强大", "قوي", "تشيانغ دا"], ["温柔", "لطيف", "ون رو"], ["公平", "عادل", "غونغ بينغ"], ["尊重", "احترام", "تسون تشونغ"], ["信任", "ثقة", "شين رن"], ["真相", "حقيقة", "تشن شيانغ"], ["承诺", "وعد", "تشنغ نو"], ["责任", "واجب", "تسي رن"], ["荣誉", "شرف", "رونغ يوي"], ["价值", "قيمة", "جيا تشي"], ["品格", "أخلاق", "بين غه"], ["行为", "سلوك", "شينغ وي"], ["习惯", "عادة", "شي غوان"], ["责任感", "مسؤولية", "تسي رن غان"], ["努力", "جهد", "نو لي"], ["勇气", "شجاعة", "يونغ تشي"], ["智慧", "حكمة", "تشي خوي"], ["好", "جيد", "خاو"], ["更好", "أفضل", "غنغ خاو"], ["最好", "الأفضل", "تسوي خاو"], ["微笑", "ابتسامة", "وي شياو"]], [["人们", "ناس", "رن من"], ["社会", "مجتمع", "شه خوي"], ["邻居", "جار", "لين جيوي"], ["团队", "فريق", "توان دوي"], ["成员", "عضو", "تشنغ يوان"], ["领导", "قائد", "لينغ داو"], ["帮手", "مساعد", "بانغ شو"], ["伙伴", "شريك", "خوو بان"], ["客人", "ضيف", "كه رن"], ["孩子", "طفل", "خاي تسي"], ["妈妈", "أم", "ما ما"], ["爸爸", "أب", "با با"], ["哥哥", "أخ", "غه غه"], ["姐姐", "أخت", "جيه جيه"], ["老师", "معلم", "لاو شي"], ["学生", "طالب", "شويه شنغ"], ["工人", "عامل", "غونغ رن"], ["医生", "طبيب", "إي شنغ"], ["农民", "مزارع", "نونغ مين"], ["卖家", "بائع", "ماي جيا"], ["司机", "سائق", "سي جي"], ["作家", "كاتب", "تسو جيا"], ["顾客", "زبون", "غو كه"], ["服务", "خدمة", "فو وو"], ["支持", "دعم", "تشي تشي"], ["一起", "معا", "إي تشي"], ["欢迎", "أهلا", "خوان يينغ"]], [["等", "انتظر", "دنغ"], ["慢", "بطيء", "مان"], ["稳定", "ثابت", "ون دينغ"], ["继续", "واصل", "جي شيوي"], ["保持", "حافظ", "باو تشي"], ["握", "امسك", "وو"], ["留下", "ابق", "ليو شيا"], ["站", "قف", "تشان"], ["走", "امش", "تسو"], ["步", "خطوة", "بو"], ["倒", "اسقط", "داو"], ["起来", "انهض", "تشي لاي"], ["着手", "ابدأ", "تشو شو"], ["结束", "انته", "جيه شو"], ["又", "مرة أخرى", "يو"], ["总是", "دائما", "تسونغ شي"], ["从不", "أبدا", "تسونغ بو"], ["还", "ما زال", "خاي"], ["已经", "بعد", "إي جينغ"], ["很快", "قريبا", "خن خواي"], ["以后", "لاحقا", "إي خو"], ["今天", "اليوم", "جين تيان"], ["昨天", "أمس", "تسو تيان"], ["明天", "غدا", "مينغ تيان"], ["以前", "قبل", "إي تشيان"], ["之后", "بعد", "تشي خو"], ["现在", "الآن", "شيان تساي"]], [["愿景", "رؤية", "يوان جينغ"], ["战略", "استراتيجية", "تشان ليويه"], ["图片", "صورة", "تو بيا"], ["地图", "خريطة", "دي تو"], ["道路", "طريق", "داو لو"], ["旅程", "رحلة", "ليوي تشنغ"], ["目的地", "وجهة", "مو دي دي"], ["宗旨", "هدف", "تسونغ تشي"], ["意图", "قصد", "إي تو"], ["专注", "تركيز", "تشوان تشو"], ["能量", "طاقة", "ننغ ليانغ"], ["力量", "قوة", "لي ليانغ"], ["成功", "نجاح", "تشنغ غونغ"], ["进步", "تقدم", "جين بو"], ["结果", "نتيجة", "جيه غوو"], ["改进", "تحسين", "غاي جين"], ["水平", "مستوى", "شوي بينغ"], ["阶段", "مرحلة", "جيه دوان"], ["秩序", "نظام", "تشي شيوي"], ["系统", "نظام", "شي تونغ"], ["规则", "قاعدة", "غوي تسي"], ["方法", "طريقة", "فانغ فا"], ["原因", "سبب", "يوان يين"], ["缘故", "سبب", "يوان غو"], ["影响", "أثر", "يينغ شيانغ"], ["难题", "مشكلة", "نان تي"], ["解决", "حل", "جيه جيويه"]], [["带领", "قد", "داي لينغ"], ["引导", "أرشد", "يين داو"], ["指导", "وجه", "تشي داو"], ["培训", "درب", "بي شون"], ["启发", "ألهم", "تشي فا"], ["激励", "حفز", "جي لي"], ["鼓励", "شجع", "غو لي"], ["赋能", "مكن", "فو ننغ"], ["训练", "درب", "شون ليان"], ["发展", "طور", "فا تشان"], ["跟随", "اتبع", "غن سوي"], ["榜样", "قدوة", "بانغ يانغ"], ["信息", "رسالة", "شين شي"], ["演讲", "خطاب", "يان جيانغ"], ["谈话", "حديث", "تان خوا"], ["建议", "نصيحة", "جيان إي"], ["意见", "رأي", "إي جيان"], ["观点", "وجهة نظر", "غوان ديان"], ["信念", "اعتقاد", "شين نيان"], ["信仰", "إيمان", "شين يانغ"], ["举动", "عمل", "جيوي دونغ"], ["使命", "مهمة", "شي مينغ"], ["角色", "دور", "جيويه سه"], ["任务", "مهمة", "رن وو"], ["职业", "وظيفة", "تشي ييه"], ["和谐", "انسجام", "خه شيه"], ["正义", "عدالة", "تشنغ إي"]], [["收获", "حصاد", "شو خوو"], ["果实", "ثمرة", "غوو شي"], ["花", "زهرة", "خوا"], ["树", "شجرة", "شو"], ["根", "جذر", "غن"], ["枝", "فرع", "تشي"], ["叶", "ورقة", "ييه"], ["土", "تربة", "تو"], ["雨", "مطر", "يوي"], ["河", "نهر", "خه"], ["海", "بحر", "خاي"], ["山", "جبل", "شان"], ["山谷", "وادي", "شان غو"], ["田野", "حقل", "تيان ييه"], ["农场", "مزرعة", "نونغ تشانغ"], ["庄稼", "محصول", "تشوانغ جيا"], ["谷物", "حبة", "غو وو"], ["金", "ذهب", "جين"], ["礼物", "هدية", "لي وو"], ["奖", "جائزة", "جيانغ"], ["荣耀", "مجد", "رونغ ياو"], ["记忆", "ذكرى", "جي إي"], ["历史", "تاريخ", "لي شي"], ["传统", "تراث", "تشوان تونغ"], ["遗产", "إرث", "إي تشان"], ["作用", "أثر", "تسو يونغ"], ["祖国", "وطن", "تسو غوو"]]];
+
+/* Phase 2 — Chinese sentences: data only, dormant until Phase 3. English unchanged. */
+const capsuleChineseSentences = [["我今天带着光明和希望开始。", "أبدأ اليوم بالنور والأمل", "وو جين تيان داي تشه غوانغ مينغ خه شي وانغ كاي شي"], ["我每天在家帮助我的家人。", "أساعد عائلتي في البيت كل يوم", "وو مي تيان تساي جيا بانغ تشو وو ده جيا رن"], ["我选择我的目标并今天行动。", "أختار هدفي وأتصرف اليوم", "وو شوان تسي وو ده مو بياو بينغ جين تيان شينغ دونغ"], ["我用清楚的意思学习英语。", "أتعلم الإنجليزية بمعنى واضح", "وو يونغ تشينغ تشو ده إي سي شويه شي يينغ يوي"], ["我带着信任和勇气信守我的承诺。", "أحافظ على وعدي بالثقة والشجاعة", "وو داي تشه شين رن خه يونغ تشي شين شو وو ده تشنغ نو"], ["我和我的团队一起服务我的社区。", "أخدم مجتمعي مع فريقي", "وو خه وو ده توان دوي إي تشي فو وو وو ده شه خوي"], ["我慢慢继续，我永不停下。", "أواصل بثبات ولا أتوقف أبدا", "وو مان مان جي شيوي، وو يونغ بو تينغ شيا"], ["我看到我的愿景并规划我的旅程。", "أرى رؤيتي وأخطط لرحلتي", "وو كان داو وو ده يوان جينغ بينغ غوي خوا وو ده ليوي تشنغ"], ["我用建议领导并激励我的团队。", "أقود بالنصيحة وألهم فريقي", "وو يونغ جيان إي داي لينغ بينغ جي لي وو ده توان دوي"], ["我今天收获并建立我的遗产。", "أحصد اليوم وأبني إرثي", "وو جين تيان شو خوو بينغ جيان لي وو ده إي تشان"]];
+const capsuleChineseSentences2 = [["我爱我的家和我的朋友，我平静地成长。", "أحب بيتي وصديقي، أنمو بسلام.", "وو آي وو ده جيا خه وو ده بنغ يو، وو بينغ جينغ ده تشنغ تشانغ"], ["我在家里做饭，早上喝茶。", "أطبخ الطعام في بيتي وأشرب الشاي في الصباح.", "وو تساي جيا لي تسو فان، تساو شانغ خه تشا"], ["我学习和教导，我倾听和说话，我制定我的计划。", "أتعلم وأعلّم، أستمع وأتكلم، وأصنع خطتي.", "وو شويه شي خه جياو داو، وو تشينغ تينغ خه شوو خوا، وو تشي دينغ وو ده جي خوا"], ["我用清楚的头脑学习每一课，并练习我的发音。", "أدرس كل درس بعقل واضح وأتدرب على نطقي.", "وو يونغ تشينغ تشو ده تو ناو شويه شي مي إي كه، بينغ ليان شي وو ده فا يين"], ["我诚实善良，我微笑并尊重我的承诺。", "أنا صادق ولطيف، أبتسم وأحترم وعدي.", "وو تشنغ شي شان ليانغ، وو وي شياو بينغ تسون تشونغ وو ده تشنغ نو"], ["我欢迎我的邻居并和我的团队一起支持。", "أرحّب بجاري وأدعم فريقي معا.", "وو خوان يينغ وو ده لين جيوي بينغ خه وو ده توان دوي إي تشي تشي تشي"], ["我慢慢走，我永不跌倒，我继续并再次站起来。", "أمشي ببطء ولا أسقط أبدا، أواصل وأنهض من جديد.", "وو مان مان تسو، وو يونغ بو ديه داو، وو جي شيوي بينغ تساي تسي تشان تشي لاي"], ["我把能量集中在我的目标上并看到我的进步。", "أركّز طاقتي على هدفي وأرى تقدمي.", "وو با ننغ ليانغ جي تشونغ تساي وو ده مو بياو شانغ بينغ كان داو وو ده جين بو"], ["我培训我的团队并用我的信息鼓励我的人民。", "أدرّب فريقي وأشجّع أهلي برسائلي.", "وو بي شون وو ده توان دوي بينغ يونغ وو ده شين شي غو لي وو ده رن مين"], ["我的祖国是我的树，它的根是我的记忆，它的果实是我的礼物。", "وطني شجرتي، جذره ذاكرتي وثمره هديتي.", "وو ده تسو غوو شي وو ده شو، تا ده غن شي وو ده جي إي، تا ده غوو شي شي وو ده لي وو"]];
+
+/* Phase 3 — Chinese wisdoms */
+const chineseWisdoms = [["从你站的地方开始，用你拥有的，今天种下。", "تسونغ ني تشان ده دي فانغ كاي شي، يونغ ني يونغ يو ده، جين تيان تشونغ شيا"], ["坚持造就老师。", "جيان تشي تساو جيو لاو شي"], ["种下自己，让祖国结果。", "تشونغ شيا تسي جي، رانغ تسو غوو جيه غوو"], ["每天一小步，成就一条大路。", "مي تيان إي شياو بو، تشنغ جيو إي تياو دا لو"], ["别等完美，开始种下。", "بيه دنغ وان مي، كاي شي تشونغ شيا"], ["今天种下，明天收获。", "جين تيان تشونغ شيا، مينغ تيان شو خوو"], ["学一个词，说一句话，讲一个故事。", "شويه إي غه تسي، شوو إي جيوي خوا، جيانغ إي غه غو شي"], ["你的心播种，你的祖国开花。", "ني ده شين بو تشونغ، ني ده تسو غوو كاي خوا"], ["你的发音随每次尝试而成长。", "ني ده فا يين سوي مي تسي تشانغ شي ار تشنغ تشانغ"], ["你能行，因为你已经开始。", "ني ننغ شينغ، يين وي ني إي جينغ كاي شي"]];
+const capsuleSentences = [
+  ["I start today with light and hope.","أبدأ اليوم بالنور والأمل","آي ستارت توداي وذ لايت أند هوب"],
+  ["I help my family at home every day.","أساعد عائلتي في البيت كل يوم","آي هيلب ماي فاميلي آت هوم إيفري داي"],
+  ["I choose my goal and act today.","أختار هدفي وأتصرف اليوم","آي تشوز ماي غول أند آكت توداي"],
+  ["I learn English with a clear meaning.","أتعلم الإنجليزية بمعنى واضح","آي ليرن إنجليش وذ أ كلير مينينج"],
+  ["I keep my promise with trust and courage.","أحافظ على وعدي بالثقة والشجاعة","آي كيب ماي بروميس وذ تراست أند كوريج"],
+  ["I serve my community together with my team.","أخدم مجتمعي مع فريقي","آي سيرف ماي كوميونتي توغيذر وذ ماي تيم"],
+  ["I continue slowly and I never stop.","أواصل بثبات ولا أتوقف أبدا","آي كونتينيو سلولي أند آي نيفر ستوب"],
+  ["I see my vision and I plan my journey.","أرى رؤيتي وأخطط لرحلتي","آي سي ماي فيجن أند آي بلان ماي جورني"],
+  ["I lead with advice and I inspire my team.","أقود بالنصيحة وألهم فريقي","آي ليد وذ أدفايس أند آي إنسباير ماي تيم"],
+  ["I harvest today and I build my legacy.","أحصد اليوم وأبني إرثي","آي هارفست توداي أند آي بيلد ماي ليغاسي"]
+];
+const capsuleSentences2 = [
+  ["I love my home and my friend, I grow with peace.","أحب بيتي وصديقي، أنمو بسلام.","آي لوف ماي هوم أند ماي فريند، آي غرو وذ بيس"],
+  ["I cook food in my house and drink tea in the morning.","أطبخ الطعام في بيتي وأشرب الشاي في الصباح.","آي كوك فود إن ماي هاوس أند درينك تي إن ذا مورنينج"],
+  ["I learn and teach, I listen and speak, I make my plan.","أتعلم وأعلّم، أستمع وأتكلم، وأصنع خطتي.","آي ليرن أند تيتش، آي ليسن أند سبيك، آي ميك ماي بلان"],
+  ["I study every lesson with a clear mind and I practice my pronunciation.","أدرس كل درس بعقل واضح وأتدرب على نطقي.","آي ستادي إيفري ليسون وذ أ كلير مايند أند آي براكتس ماي برونانسييشن"],
+  ["I am honest and kind, I smile and I respect my promise.","أنا صادق ولطيف، أبتسم وأحترم وعدي.","آي آم أونست أند كايند، آي سمايل أند آي ريسبيكت ماي بروميس"],
+  ["I welcome my neighbor and I support my team together.","أرحّب بجاري وأدعم فريقي معا.","آي ويلكم ماي نيبور أند آي سبورت ماي تيم توغيذر"],
+  ["I walk slowly and I never fall, I continue and I rise again.","أمشي ببطء ولا أسقط أبدا، أواصل وأنهض من جديد.","آي ووك سلولي أند آي نيفر فول، آي كونتينيو أند آي رايز أغين"],
+  ["I focus my energy on my target and I see my progress.","أركّز طاقتي على هدفي وأرى تقدمي.","آي فوكس ماي إنيرجي أون ماي تارغت أند آي سي ماي بروغرس"],
+  ["I train my team and I encourage my people with my message.","أدرّب فريقي وأشجّع أهلي برسائلي.","آي ترين ماي تيم أند آي إنكورج ماي بيبول وذ ماي ميسيج"],
+  ["My homeland is my tree, its root is my memory and its fruit is my gift.","وطني شجرتي، جذره ذاكرتي وثمره هديتي.","ماي هوملاند إز ماي تري، إتس روت إز ماي ميموري أند إتس فروت إز ماي غيفت"]
+];
+const wisdoms = [
+  "ابدأ من حيث تقف، بما لديك، واغرس اليوم.",
+  "الاستمرار يصنع الأستاذ.",
+  "اغرس ذاتك ليثمر وطنك.",
+  "خطوة صغيرة كل يوم، تصنع طريقا كبيرا.",
+  "لا تنتظر الكمال، ابدأ واغرس.",
+  "من غرس اليوم، حصد غدا.",
+  "تعلم كلمة، قل جملة، احك قصة.",
+  "قلبك يزرع، وطنك يزهر.",
+  "نطقك يكبر مع كل محاولة.",
+  "أنت قادر، لأنك بدأت."
+];
+const i18n = {
+  ar: {
+    brandTitle: "Ghiras • غراس", brandTag: "اغرس ذاتك ليثمر وطنك", langBtn: "EN | عربي النطق",
+    sessionTitle: "مدة الجلسة — نحترم وقتك", sessionDesc: "اختر مدتك، نتوقف بلطف ونحفظ مكانك.",
+    s10: "10 دقائق • 1 كبسولة", s20: "20 دقيقة • 2", s30: "30 دقيقة • 3",
+    remainPrefix: "المتبقي", remainSuffix: "نحترم وقتك", resetSessionBtn: "↻ إعادة الجلسة",
+    progPrefix: "أنت الآن في الكبسولة", wordWord: "الكلمة", ofWord: "من",
+    nextBtn: "التالي ◀", pocketBtn: "⭐ جيبي", prevBtn: "▶ عودة", continueBtn: "أكمل من حيث توقفت",
+    footerNote: "الاستمرار يصنع الأستاذ • 10 كبسولات • 270 كلمة • اختبار 10 أسئلة • قصتك في مجموعة غراس",
+    nav: {home:"أكمل", story:"القصة", pocket:"جيبي", capsules:"الكبسولات", settings:"المزيد"},
+    pocketHeading: "جيبي", capsulesHeading: "الكبسولات",
+    setHeading: "الإعدادات", lblName: "الاسم الأول فقط", lblCountry: "الدولة", lblJourney: "رحلتي", lblSession: "مدة الجلسة — نحترم وقتك", saveSetBtn: "حفظ",
+    privacyMini: "الاسم الأول فقط • لا اسم عائلة • لا مدرسة • لا عنوان • لا إيميل • لا كلمة سر",
+    aboutTitle: "من نحن", aboutText: "غراس يعلم لغة جديدة بغرسة واحدة ذكية في اليوم، في وقتك، حتى تروي قصتك وتُعلّمها لشخص واحد.",
+    servicesTitle: "خدماتنا", servicesText: "10 كبسولات • 270 كلمة • اختبار 10 أسئلة • درب نطقك • قصتك في مجموعة غراس • شهادة • وكيل لشخص واحد",
+    privacyTitle: "سياسة الخصوصية", privacyText: "الاسم الأول فقط. القصص في مجموعة غراس فقط. لا بيع بيانات، لا إعلانات داخل الغرسة.",
+    guideTitle: "التعليمات", guideText: "الترتيب: 1 كلمة (27) → 2 جملتان → 3 اختبار 10 → 4 قصة → 5 وكيل غراس (اكتب سطرا وعلّم شخصا) → 6 شهادة بعد 10 كبسولات.",
+    journeySteps: ["كلمة","جملتان","اختبار","قصة","وكيل غراس","شهادة"],
+    journeyNeedQuiz: "أكمل الكلمات والجملتين والاختبار أولا",
+    journeyNeedStory: "أكمل القصة أولا",
+    certTitle: "الشهادة", certText: "بعد 10 كبسولات: الاسم الكامل + اسم الأب + اللقب + التاريخ + رقم الشهادة + توقيع الإدارة. الرقم يولد مرة واحدة ويحفظ.",
+    capsuleWord: "الكبسولة", words27: "27 كلمة", completed: "مكتملة", current: "الحالية", locked: "مقفلة",
+    pocketEmpty: "جيبك فارغ — الكلمة الصعبة تدخل هنا وحدها", pronBtn: "🎤 درب نطقك",
+    listeningText: "جارٍ الاستماع... انطق الكلمة بالإنجليزية", savedToast: "تم الحفظ", addedPocket: "أضيفت إلى جيبك",
+    sentenceLabel: "الجملة",
+    sentencesLabel: "الجملتان", storyLabel: "القصة", copyBtn: "📋 نسخ قصتي وتقدمي", groupBtn: "💬 مجموعة غراس",
+    groupHint: "انسخ قصتك أولا، ثم انضم للمجموعة وسجلها بكاميرا هاتفك داخل واتساب. غراس لا يطلب الكاميرا.",
+    copiedToast: "تم نسخ قصتك، الصقها في المجموعة", quizStart: "📝 ابدأ اختبار 10", storyNextBtn: "✍️ كتابة الكبسولة ◀",
+    noteHeading: "✍️ كتابة ملخص الكبسولة", noteHint: "اكتب سطرا واحدا لما تعلمته في هذه الكبسولة لتترسخ وتنقلها لشخص واحد.", saveNoteBtn: "💾 حفظ وإنهاء الكبسولة",
+    backFromQuiz: "▶ العودة للبطاقات"
+  },
+  en: {
+    brandTitle: "Ghiras • غراس", brandTag: "Plant yourself so your homeland blooms", langBtn: "عربي | EN",
+    sessionTitle: "Session Duration — We respect your time", sessionDesc: "Choose your pace; we pause gently and save your spot.",
+    s10: "10 min • 1 Capsule", s20: "20 min • 2", s30: "30 min • 3",
+    remainPrefix: "Remaining", remainSuffix: "We respect your time", resetSessionBtn: "↻ Restart",
+    progPrefix: "You are in Capsule", wordWord: "Word", ofWord: "of",
+    nextBtn: "Next ▶", pocketBtn: "⭐ Pocket", prevBtn: "◀ Back", continueBtn: "Continue where you left off",
+    footerNote: "Consistency makes the master • 10 capsules • 270 words • 10-question quiz • Your story in Ghiras group",
+    nav: {home:"Continue", story:"Story", pocket:"Pocket", capsules:"Capsules", settings:"More"},
+    pocketHeading: "My Pocket", capsulesHeading: "Capsules",
+    setHeading: "Settings", lblName: "First name only", lblCountry: "Country", lblJourney: "رحلتي", lblSession: "Session Duration — We respect your time", saveSetBtn: "Save",
+    privacyMini: "First name only • No last name • No school • No address • No email • No password",
+    aboutTitle: "About Us", aboutText: "Ghiras teaches a new language one smart seed a day, on your schedule, until you tell your story and teach one person.",
+    servicesTitle: "Our Services", servicesText: "10 capsules • 270 words • 10-question quiz • Pronunciation coach • Story in Ghiras group • Certificate • One-person mentor",
+    privacyTitle: "Privacy Policy", privacyText: "First name only. Stories live in Ghiras group only. No data selling, no in-app ads.",
+    guideTitle: "Instructions", guideText: "Order: 1 Word (27) → 2 Sentences → 3 Quiz 10 → 4 Story → 5 Agent (write one line and teach one person) → 6 Certificate after 10 capsules.",
+    journeySteps: ["Word","Sentences","Quiz","Story","Agent","Certificate"],
+    journeyNeedQuiz: "Finish words, sentences and quiz first",
+    journeyNeedStory: "Finish the story first",
+    certTitle: "Certificate", certText: "After 10 capsules: Full name + father's name + title + date + certificate ID + admin signature. Generated once and saved.",
+    capsuleWord: "Capsule", words27: "27 words", completed: "Completed", current: "Current", locked: "Locked",
+    pocketEmpty: "Your pocket is empty — tricky words appear here automatically", pronBtn: "🎤 Coach",
+    listeningText: "Listening... Say the English word clearly", savedToast: "Saved", addedPocket: "Added to pocket",
+    sentenceLabel: "Sentence",
+    sentencesLabel: "Sentences", storyLabel: "Story", copyBtn: "📋 Copy my story", groupBtn: "💬 Ghiras Group",
+    groupHint: "Copy your story first, then join the group and record it with your phone camera inside WhatsApp. Ghiras never asks for camera.",
+    copiedToast: "Story copied, paste it in the group", quizStart: "📝 Start 10-Q Quiz", storyNextBtn: "✍️ Capsule Note ▶",
+    noteHeading: "✍️ Capsule Note", noteHint: "Write one line about what you learned in this capsule.", saveNoteBtn: "💾 Save and Finish Capsule",
+    backFromQuiz: "◀ Back to Cards"
+  }
+};
+function sanitizeFirstName(val){ return (val || "").trim().split(" ")[0] || ""; }
+let lang = localStorage.getItem('ghiras_lang') || 'ar';
+let targetLang = localStorage.getItem('ghiras_target') || 'en';
+function isChinese(){ return targetLang==='zh'; }
+function isArabicTarget(){ return targetLang==='ar-foreign'; }
+function getTargetVoice(){ try{ const vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; if(isChinese()) return vs.find(v=> v.lang && v.lang.toLowerCase().startsWith('zh')) || null; if(isArabicTarget()) return vs.find(v=> v.lang && v.lang.toLowerCase().startsWith('ar')) || null; return vs.find(v=> v.lang && v.lang.toLowerCase().startsWith('en')) || null; }catch(_){ return null; } }
+
+/* === نظام الرخصة الذكي — المرحلة 1: جهاز واحد = شخص واحد === */
+const PAID_LANGS = {es:'الإسبانية', tr:'التركية', fr:'الفرنسية', pt:'البرتغالية', it:'الإيطالية', nl:'الهولندية', 'ar-foreign':'العربية للأجنبي'};
+function getDeviceId(){ let d=localStorage.getItem('ghiras_device_id'); if(!d){ d='DEV-'+Math.random().toString(36).slice(2,10).toUpperCase(); localStorage.setItem('ghiras_device_id',d); } return d; }
+function getDeviceShort(){ return getDeviceId().replace('DEV-','').slice(0,4); }
+function getLicenses(){ try{ return JSON.parse(localStorage.getItem('ghiras_licenses')||'{}'); }catch(_){ return {}; } }
+function saveLicenses(o){ localStorage.setItem('ghiras_licenses', JSON.stringify(o)); }
+function isPaidUnlocked(code){ const l=getLicenses()[code]; if(!l) return false; return l.deviceId===getDeviceId(); }
+function renderPaidList(){
+  const el=document.getElementById('paidList'); if(!el) return;
+  const d=document.getElementById('deviceCodeDisplay'); if(d) d.textContent=getDeviceShort();
+  el.innerHTML = Object.keys(PAID_LANGS).map(c=>{
+    const ok=isPaidUnlocked(c);
+    return '<div class="row" style="justify-content:space-between"><span>'+PAID_LANGS[c]+'</span><span>'+(ok?'✅ مفعّلة لهذا الجهاز':'🔒 مقفلة')+'</span></div>';
+  }).join('');
+}
+function activateLicense(){
+  const inp=document.getElementById('licenseInput'); const msg=document.getElementById('licenseMsg');
+  const raw=(inp.value||'').trim().toUpperCase();
+  // الصيغة: GHIRAS-XXXX-YYYYYY حيث XXXX = رمز الجهاز
+  const mm=raw.match(/^GHIRAS-([A-Z0-9]{4})-([A-Z0-9]{6})$/);
+  if(!mm){ msg.textContent='صيغة الرمز غير صحيحة. الصيغة: GHIRAS-XXXX-YYYYYY'; return; }
+  if(mm[1]!==getDeviceShort()){ msg.textContent='هذا الرمز مرتبط بجهاز آخر — مرفوض. رمز جهازك هو '+getDeviceShort()+'، اطلب رمزا لجهازك من الإدارة.'; return; }
+  // نعرف اللغة من آخر 6؟ في المرحلة 1 الرمز يفتح لغة واحدة يختارها المتعلم من القائمة — نطلب منه اختيار اللغة أولا
+  const sel=document.getElementById('targetSelect'); const code=sel.value;
+  if(!PAID_LANGS[code]){ msg.textContent='اختر أولا اللغة المدفوعة التي تريد تفعيلها من القائمة أعلاه، ثم أدخل رمزها.'; return; }
+  if(code!=='ar-foreign'){ msg.textContent='⏳ '+PAID_LANGS[code]+' ستُستورد في المرحلة التالية. المرحلة 1 تفعّل العربية للأجنبي (كبسولة 1) فقط.'; return; }
+  const lic=getLicenses();
+  if(lic[code] && lic[code].deviceId!==getDeviceId()){ msg.textContent='هذه اللغة مفعّلة لجهاز آخر.'; return; }
+  lic[code]={code:raw, deviceId:getDeviceId(), name:localStorage.getItem('ghiras_name')||'', country:localStorage.getItem('ghiras_country')||'', created:Date.now()};
+  saveLicenses(lic); msg.textContent='تم التفعيل ✅ '+PAID_LANGS[code]+' مفتوحة لهذا الجهاز فقط.';
+  renderPaidList();
+}
+
+function applyTargetSelect(){ const _sel=document.getElementById('targetSelect'); const _want=_sel?_sel.value:''; if(PAID_LANGS[_want] && !isPaidUnlocked(_want)){ const _msg=document.getElementById('licenseMsg'); if(_msg) _msg.textContent='🔒 '+PAID_LANGS[_want]+' مدفوعة — أدخل رمز رخصة مرتبط بهذا الجهاز (رمز جهازك: '+getDeviceShort()+').'; _sel.value=targetLang; renderPaidList(); return; } const v=document.getElementById('targetSelect') ? document.getElementById('targetSelect').value : 'en'; targetLang=(v==='zh'?'zh': v==='ar-foreign' ? 'ar-foreign' : v==='es'||v==='tr'||v==='fr'||v==='pt'||v==='it'||v==='nl' ? v : 'en'); if(PAID_LANGS[targetLang] && targetLang!=='ar-foreign'){ const _m=document.getElementById('licenseMsg'); if(_m) _m.textContent='⏳ '+PAID_LANGS[targetLang]+' رخصتها مفعلة، لكن كلماتها ستُستورد في المرحلة التالية. الآن: العربية للأجنبي (كبسولة 1) جاهزة.'; _sel.value=targetLang; }  localStorage.setItem('ghiras_target', targetLang); render(); renderPocket(); try{ renderCertCard(); }catch(_){} }
+let idx = Math.max(0, parseInt(localStorage.getItem('ghiras_idx') || '0', 10) || 0) % 27;
+let capsule = Math.min(10, Math.max(1, parseInt(localStorage.getItem('ghiras_capsule') || '1', 10) || 1));
+let phase = localStorage.getItem('ghiras_phase') || 'words';
+if(['words','sentence','story'].indexOf(phase) === -1) phase = 'words';
+let passedCapsules = JSON.parse(localStorage.getItem('ghiras_passed_capsules') || '[]');
+let journeyStep = 1;
+let currentPage = 'home';
+let sessionMin = parseInt(localStorage.getItem('ghiras_session_min') || '10', 10) || 10;
+let left = sessionMin * 60;
+let sessionTimer = null;
+let lastSpeechMsg = '';
+let lastSpeechOk = null;
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2500); }
+function saveState(){ localStorage.setItem('ghiras_idx', String(idx)); localStorage.setItem('ghiras_capsule', String(capsule)); localStorage.setItem('ghiras_phase', phase); localStorage.setItem('ghiras_passed_capsules', JSON.stringify(passedCapsules)); }
+
+/* === مسار الأجنبي يتعلم العربية — المرحلة 1: كبسولة 1 فقط (27 كلمة) === */
+const arForeignCapsules = [[["مرحبا", "Hello", "Marhaban"], ["بيت", "Home", "Bayt"], ["ماء", "Water", "Maa"], ["كتاب", "Book", "Kitaab"], ["شمس", "Sun", "Shams"], ["صديق", "Friend", "Sadiq"], ["مدرسة", "School", "Madrasa"], ["يوم", "Day", "Yawm"], ["قلب", "Heart", "Qalb"], ["ابدأ", "Start", "Ibda"], ["انمو", "Grow", "Unmu"], ["قصة", "Story", "Qissa"], ["ضوء", "Light", "Daw"], ["سلام", "Peace", "Salaam"], ["حلم", "Dream", "Hulm"], ["عمل", "Work", "Amal"], ["أمل", "Hope", "Amal"], ["حياة", "Life", "Hayah"], ["يد", "Hand", "Yad"], ["صوت", "Voice", "Sawt"], ["كلمة", "Word", "Kalima"], ["طريق", "Way", "Tariq"], ["وقت", "Time", "Waqt"], ["حب", "Love", "Hubb"], ["أرض", "Land", "Ard"], ["بذرة", "Seed", "Bidhra"], ["مستقبل", "Future", "Mustaqbal"]], [["صباح", "Morning", "Sabah"], ["مساء", "Evening", "Masa"], ["ليل", "Night", "Layl"], ["عائلة", "Family", "Aaila"], ["منزل", "House", "Manzil"], ["غرفة", "Room", "Ghurfa"], ["باب", "Door", "Baab"], ["نافذة", "Window", "Naafidha"], ["طاولة", "Table", "Taawila"], ["كرسي", "Chair", "Kursi"], ["طعام", "Food", "Taaam"], ["خبز", "Bread", "Khubz"], ["أرز", "Rice", "Ruzz"], ["شاي", "Tea", "Shaay"], ["قهوة", "Coffee", "Qahwa"], ["نظيف", "Clean", "Nadheef"], ["اغسل", "Wash", "Ighsil"], ["نام", "Sleep", "Naam"], ["استيقظ", "Wake", "Istayqidh"], ["اطبخ", "Cook", "Utbukh"], ["كل", "Eat", "Kul"], ["اشرب", "Drink", "Ishrab"], ["ساعد", "Help", "Saaid"], ["اهتم", "Care", "Ihtamm"], ["آمن", "Safe", "Aamin"], ["يومي", "Daily", "Yawmi"], ["حديقة", "Garden", "Hadiqa"]], [["افعل", "Do", "Ifal"], ["اصنع", "Make", "Isna"], ["اذهب", "Go", "Idhhab"], ["تعال", "Come", "Taaal"], ["خذ", "Take", "Khudh"], ["أعط", "Give", "Ati"], ["تحرك", "Move", "Taharrak"], ["ابن", "Build", "Ibni"], ["أنشئ", "Create", "Anshi"], ["غير", "Change", "Ghayyir"], ["اختر", "Choose", "Ikhtar"], ["قرر", "Decide", "Qarrir"], ["حاول", "Try", "Haawil"], ["تعلم", "Learn", "Taallam"], ["علم", "Teach", "Allim"], ["شارك", "Share", "Shaarik"], ["استمع", "Listen", "Istami"], ["تكلم", "Speak", "Takallam"], ["اسأل", "Ask", "Isal"], ["اشرح", "Explain", "Ishrah"], ["اكتب", "Write", "Uktub"], ["اقرأ", "Read", "Iqra"], ["فكر", "Think", "Fakir"], ["خطط", "Plan", "Khattit"], ["تصرف", "Act", "Tasarraf"], ["هدف", "Goal", "Hadaf"], ["غاية", "Purpose", "Ghaaya"]], [["اعرف", "Know", "Irif"], ["معرفة", "Knowledge", "Marifa"], ["فكرة", "Idea", "Fikra"], ["عقل", "Mind", "Aql"], ["فكرة", "Thought", "Fikra"], ["سؤال", "Question", "Suaal"], ["إجابة", "Answer", "Ijaaba"], ["درس", "Lesson", "Dars"], ["دراسة", "Study", "Diraasa"], ["تدرب", "Practice", "Tadarrab"], ["مثال", "Example", "Mithaal"], ["معنى", "Meaning", "Mana"], ["لغة", "Language", "Lugha"], ["إنجليزية", "English", "Injliiziyya"], ["عربية", "Arabic", "Arabiyya"], ["نطق", "Pronunciation", "Nutq"], ["صوت", "Sound", "Sawt"], ["واضح", "Clear", "Waadih"], ["صحيح", "Correct", "Sahiih"], ["سهل", "Easy", "Sahl"], ["صعب", "Hard", "Saab"], ["جديد", "New", "Jadiid"], ["قديم", "Old", "Qadiim"], ["أول", "First", "Awwal"], ["آخر", "Last", "Aakhir"], ["التالي", "Next", "At-taali"], ["كل", "Every", "Kull"]], [["صادق", "Honest", "Saadiq"], ["حقيقي", "True", "Haqiiqi"], ["لطيف", "Kind", "Latiif"], ["شجاع", "Brave", "Shujaa"], ["هادئ", "Calm", "Haadi"], ["صبور", "Patient", "Sabuur"], ["قوي", "Strong", "Qawi"], ["لطيف", "Gentle", "Latiif"], ["عادل", "Fair", "Aadil"], ["احترام", "Respect", "Ihtiraam"], ["ثقة", "Trust", "Thiqa"], ["حقيقة", "Truth", "Haqiiqa"], ["وعد", "Promise", "Waad"], ["واجب", "Duty", "Waajib"], ["شرف", "Honor", "Sharaf"], ["قيمة", "Value", "Qiima"], ["أخلاق", "Character", "Akhlaaq"], ["سلوك", "Behavior", "Suluuk"], ["عادة", "Habit", "Aada"], ["مسؤولية", "Responsibility", "Masuuliyya"], ["جهد", "Effort", "Juhd"], ["شجاعة", "Courage", "Shajaaa"], ["حكمة", "Wisdom", "Hikma"], ["جيد", "Good", "Jayyid"], ["أفضل", "Better", "Afdal"], ["الأفضل", "Best", "Al-afdal"], ["ابتسامة", "Smile", "Ibtisaama"]], [["ناس", "People", "Naas"], ["مجتمع", "Community", "Mujtama"], ["جار", "Neighbor", "Jaar"], ["فريق", "Team", "Fariiq"], ["عضو", "Member", "Udw"], ["قائد", "Leader", "Qaaid"], ["مساعد", "Helper", "Musaaid"], ["شريك", "Partner", "Shariik"], ["ضيف", "Guest", "Dayf"], ["طفل", "Child", "Tifl"], ["أم", "Mother", "Umm"], ["أب", "Father", "Abb"], ["أخ", "Brother", "Akh"], ["أخت", "Sister", "Ukht"], ["معلم", "Teacher", "Muallim"], ["طالب", "Student", "Taalib"], ["عامل", "Worker", "Aamil"], ["طبيب", "Doctor", "Tabiib"], ["مزارع", "Farmer", "Muzaari"], ["بائع", "Seller", "Baai"], ["سائق", "Driver", "Saaiq"], ["كاتب", "Writer", "Kaatib"], ["زبون", "Customer", "Zaboon"], ["خدمة", "Service", "Khidma"], ["دعم", "Support", "Daam"], ["معا", "Together", "Maan"], ["أهلا", "Welcome", "Ahlan"]], [["انتظر", "Wait", "Intadhir"], ["بطيء", "Slow", "Batii"], ["ثابت", "Steady", "Thaabit"], ["واصل", "Continue", "Waasil"], ["حافظ", "Keep", "Haafidh"], ["امسك", "Hold", "Amsik"], ["ابق", "Stay", "Ibqa"], ["قف", "Stand", "Qif"], ["امش", "Walk", "Imshi"], ["خطوة", "Step", "Khutwa"], ["اسقط", "Fall", "Isqut"], ["انهض", "Rise", "Inhad"], ["ابدأ", "Begin", "Ibda"], ["انته", "End", "Intihi"], ["مرة أخرى", "Again", "Marra ukhra"], ["دائما", "Always", "Daaiman"], ["أبدا", "Never", "Abadan"], ["ما زال", "Still", "Maa zaal"], ["بعد", "Yet", "Baad"], ["قريبا", "Soon", "Qariiban"], ["لاحقا", "Later", "Laahiqan"], ["اليوم", "Today", "Al-yawm"], ["أمس", "Yesterday", "Ams"], ["غدا", "Tomorrow", "Ghadan"], ["قبل", "Before", "Qabl"], ["بعد", "After", "Baad"], ["الآن", "Now", "Al-aan"]], [["رؤية", "Vision", "Ruya"], ["استراتيجية", "Strategy", "Istiraatiijiyya"], ["صورة", "Picture", "Suura"], ["خريطة", "Map", "Khariita"], ["طريق", "Road", "Tariiq"], ["رحلة", "Journey", "Rihla"], ["وجهة", "Destination", "Wijha"], ["هدف", "Target", "Hadaf"], ["قصد", "Aim", "Qasd"], ["تركيز", "Focus", "Tarkiiz"], ["طاقة", "Energy", "Taaqa"], ["قوة", "Power", "Quwwa"], ["نجاح", "Success", "Najaah"], ["تقدم", "Progress", "Taqaddum"], ["نتيجة", "Result", "Natiija"], ["تحسين", "Improvement", "Tahsiin"], ["مستوى", "Level", "Mustawa"], ["مرحلة", "Stage", "Marhala"], ["نظام", "Order", "Nidhaam"], ["نظام", "System", "Nidhaam"], ["قاعدة", "Rule", "Qaaida"], ["طريقة", "Method", "Tariqa"], ["سبب", "Reason", "Sabab"], ["سبب", "Cause", "Sabab"], ["أثر", "Effect", "Athar"], ["مشكلة", "Problem", "Mushkila"], ["حل", "Solution", "Hall"]], [["قد", "Lead", "Qud"], ["أرشد", "Guide", "Arshid"], ["وجه", "Mentor", "Wajjih"], ["درب", "Coach", "Darrib"], ["ألهم", "Inspire", "Alhim"], ["حفز", "Motivate", "Haffiz"], ["شجع", "Encourage", "Shajji"], ["مكن", "Empower", "Makkin"], ["درب", "Train", "Darrib"], ["طور", "Develop", "Tawwir"], ["اتبع", "Follow", "Ittabi"], ["قدوة", "Model", "Qudwa"], ["رسالة", "Message", "Risaala"], ["خطاب", "Speech", "Khitaab"], ["حديث", "Talk", "Hadiith"], ["نصيحة", "Advice", "Nasiiha"], ["رأي", "Opinion", "Raay"], ["وجهة نظر", "View", "Wijhat nadhar"], ["اعتقاد", "Belief", "Itiqaad"], ["إيمان", "Faith", "Iimaan"], ["عمل", "Deed", "Amal"], ["مهمة", "Mission", "Muhimma"], ["دور", "Role", "Dawr"], ["مهمة", "Task", "Muhimma"], ["وظيفة", "Job", "Wadhiifa"], ["انسجام", "Harmony", "Insi jaam"], ["عدالة", "Justice", "Adaala"]], [["حصاد", "Harvest", "Hasaad"], ["ثمرة", "Fruit", "Thamara"], ["زهرة", "Flower", "Zahra"], ["شجرة", "Tree", "Shajara"], ["جذر", "Root", "Jidhr"], ["فرع", "Branch", "Far"], ["ورقة", "Leaf", "Waraqa"], ["تربة", "Soil", "Turba"], ["مطر", "Rain", "Matar"], ["نهر", "River", "Nahr"], ["بحر", "Sea", "Bahr"], ["جبل", "Mountain", "Jabal"], ["وادي", "Valley", "Waadi"], ["حقل", "Field", "Haql"], ["مزرعة", "Farm", "Mazraa"], ["محصول", "Crop", "Mahsuul"], ["حبة", "Grain", "Habba"], ["ذهب", "Gold", "Dhahab"], ["هدية", "Gift", "Hadiyya"], ["جائزة", "Prize", "Jaaiza"], ["مجد", "Glory", "Majd"], ["ذكرى", "Memory", "Dhikra"], ["تاريخ", "History", "Taariikh"], ["تراث", "Heritage", "Turaath"], ["إرث", "Legacy", "Irth"], ["أثر", "Impact", "Athar"], ["وطن", "Homeland", "Watan"]]];
+const arForeignSentences = [["أبدأ اليوم بالنور والأمل", "I start today with light and hope.", "Abda al-yawm bin-noor wal-amal."], ["أساعد عائلتي في البيت كل يوم", "I help my family at home every day.", "Usaaid aailati fil-bayt kulla yawm."], ["أختار هدفي وأتصرف اليوم", "I choose my goal and act today.", "Akhtaar hadafi wa atasarraf al-yawm."], ["أتعلم الإنجليزية بمعنى واضح", "I learn English with a clear meaning.", "Ataallam al-injliiziyya bi-maanan waadih."], ["أحافظ على وعدي بالثقة والشجاعة", "I keep my promise with trust and courage.", "Uhaafidh alaa waadi bith-thiqa wash-shajaaa."], ["أخدم مجتمعي مع فريقي", "I serve my community together with my team.", "Akhdum mujtamai maa fariqi."], ["أواصل بثبات ولا أتوقف أبدا", "I continue slowly and I never stop.", "Uwaasil bith-thabaat wa laa atawaqqaf abadan."], ["أرى رؤيتي وأخطط لرحلتي", "I see my vision and I plan my journey.", "Araa ruyati wa ukhattit lirihlati."], ["أقود بالنصيحة وألهم فريقي", "I lead with advice and I inspire my team.", "Aquud bin-nasiiha wa ulhim fariqi."], ["أحصد اليوم وأبني إرثي", "I harvest today and I build my legacy.", "Ahsud al-yawm wa abni irthi."]];
+const arForeignSentences2 = [["أحب بيتي وصديقي، أنمو بسلام.", "I love my home and my friend, I grow with peace.", "Uhibb bayti wa sadiiqi, anmu bisalaam."], ["أطبخ الطعام في بيتي وأشرب الشاي في الصباح.", "I cook food in my house and drink tea in the morning.", "Atbukh at-taam fii bayti wa ashrab ash-shaay fis-sabaah."], ["أتعلم وأعلّم، أستمع وأتكلم، وأصنع خطتي.", "I learn and teach, I listen and speak, I make my plan.", "Ataallam wa uallim, astami wa atakallam, wa asna khuttati."], ["أدرس كل درس بعقل واضح وأتدرب على نطقي.", "I study every lesson with a clear mind and I practice my pronunciation.", "Adrus kulla darsin bi-aqlin waadih wa atadarrab alaa nutqi."], ["أنا صادق ولطيف، أبتسم وأحترم وعدي.", "I am honest and kind, I smile and I respect my promise.", "Ana saadiq wa latiif, abtasim wa ahtarim waadi."], ["أرحّب بجاري وأدعم فريقي معا.", "I welcome my neighbor and I support my team together.", "Urahhib bijaari wa adaam fariqi maaan."], ["أمشي ببطء ولا أسقط أبدا، أواصل وأنهض من جديد.", "I walk slowly and I never fall, I continue and I rise again.", "Amshi bibut wa laa asqut abadan, uwaasil wa anhad min jadiid."], ["أركّز طاقتي على هدفي وأرى تقدمي.", "I focus my energy on my target and I see my progress.", "Urakkiz taaqati alaa hadafi wa araa taqaddumi."], ["أدرّب فريقي وأشجّع أهلي برسائلي.", "I train my team and I encourage my people with my message.", "Udarrib fariqi wa ushaji ahli birasaaili."], ["وطني شجرتي، جذره ذاكرتي وثمره هديتي.", "My homeland is my tree, its root is my memory and its fruit is my gift.", "Watani shajarati, jidhruhu dhaakiraty wa thamaruhu hadiyyaty."]];
+const arForeignWords = [["مرحبا", "Hello", "Marhaban"], ["بيت", "Home", "Bayt"], ["ماء", "Water", "Maa"], ["كتاب", "Book", "Kitaab"], ["شمس", "Sun", "Shams"], ["صديق", "Friend", "Sadiq"], ["مدرسة", "School", "Madrasa"], ["يوم", "Day", "Yawm"], ["قلب", "Heart", "Qalb"], ["ابدأ", "Start", "Ibda"], ["انمو", "Grow", "Unmu"], ["قصة", "Story", "Qissa"], ["ضوء", "Light", "Daw"], ["سلام", "Peace", "Salaam"], ["حلم", "Dream", "Hulm"], ["عمل", "Work", "Amal"], ["أمل", "Hope", "Amal"], ["حياة", "Life", "Hayah"], ["يد", "Hand", "Yad"], ["صوت", "Voice", "Sawt"], ["كلمة", "Word", "Kalima"], ["طريق", "Way", "Tariq"], ["وقت", "Time", "Waqt"], ["حب", "Love", "Hubb"], ["أرض", "Land", "Ard"], ["بذرة", "Seed", "Bidhra"], ["مستقبل", "Future", "Mustaqbal"]];
+const arForeignSentence = ["أبدأ اليوم بالنور والأمل", "I start today with light and hope.", "Abda al-yawm bin-noor wal-amal."];
+const arForeignSentence2 = ["أحب بيتي وصديقي، أنمو بسلام.", "I love my home and my friend, I grow with peace.", "Uhibb bayti wa sadiiqi, anmu bisalaam."];
+function isArabicForeign(){ return targetLang==='ar-foreign'; }
+function getWordObj(){ if(isArabicForeign()){ return arForeignCapsules[(capsule-1)][idx % 27]; } return isChinese() ? capsulesChineseWords[(capsule-1)][idx % 27] : capsulesWords[(capsule-1)][idx % 27]; }
+function getSentenceObj(){ if(isArabicForeign()) return arForeignSentences[(capsule-1)]; return isChinese() ? capsuleChineseSentences[(capsule-1)] : capsuleSentences[(capsule-1)]; }
+function getSentenceObj2(){ if(isArabicForeign()) return arForeignSentences2[(capsule-1)]; return isChinese() ? capsuleChineseSentences2[(capsule-1)] : capsuleSentences2[(capsule-1)]; }
+function getWisdom(){ if(isChinese()){ const w=chineseWisdoms[(capsule-1) % chineseWisdoms.length]; return w[0] + ' — ' + w[1]; } return wisdoms[(capsule-1) % wisdoms.length]; }
+function getWisdomChinese(){ return chineseWisdoms[(capsule-1) % chineseWisdoms.length][0]; }
+function getNameCountry(){ const name = sanitizeFirstName(localStorage.getItem('ghiras_name')) || (lang==='ar' ? 'أمير' : 'Amir'); const country = (localStorage.getItem('ghiras_country') || (lang==='ar' ? 'اليمن' : 'Yemen')).trim() || (lang==='ar' ? 'اليمن' : 'Yemen'); return {name, country}; }
+function buildStoryHTML(){
+  const nc=getNameCountry(); const wisdom=getWisdom(); const theme=capsuleThemes[(capsule-1)%10];
+  if(lang==='ar') return '<b>'+nc.name+'</b><br>من <b>'+nc.country+'</b><br>في كبسولة <b>'+capsule+'</b> ('+theme.ar+')<br>'+wisdom+'<br><b>اغرس ذاتك ليثمر وطنك</b>';
+  return '<b>'+nc.name+'</b><br>From <b>'+nc.country+'</b><br>In Capsule <b>'+capsule+'</b> ('+theme.en+')<br>'+wisdom+'<br><b>Plant yourself so your homeland blooms</b>';
+}
+function buildStoryText(){
+  const nc = getNameCountry(); const wisdom = getWisdom();
+  const arLine = "أنا " + nc.name + " من " + nc.country + "، في كبسولة " + capsule + "، " + wisdom + " — اغرس ذاتك ليثمر وطنك";
+  const enLine = isChinese() ? ("我是 " + nc.name + " 来自 " + nc.country + "，在胶囊 " + capsule + " — " + getWisdomChinese()) : ("I am " + nc.name + " from " + nc.country + ", in Capsule " + capsule + " — Plant yourself so your homeland blooms");
+  const prog = (lang==='ar' ? "تقدمي: " : "My progress: ") + passedCapsules.length + " / 10";
+  return arLine + "\n" + enLine + "\n" + prog;
+}
+function applyLanguageUI(){
+  const d=i18n[lang];
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('brandTitle').textContent=d.brandTitle;
+  document.getElementById('brandTag').textContent=d.brandTag;
+  document.getElementById('langBtn').textContent=d.langBtn;
+  document.getElementById('sessionTitle').textContent=d.sessionTitle;
+  document.getElementById('sessionDesc').textContent=d.sessionDesc;
+  document.getElementById('s10').textContent=d.s10; document.getElementById('s20').textContent=d.s20; document.getElementById('s30').textContent=d.s30;
+  document.getElementById('resetSessionBtn').textContent=d.resetSessionBtn;
+  document.getElementById('nextBtn').textContent=d.nextBtn;
+  document.getElementById('pocketBtn').textContent=d.pocketBtn;
+  document.getElementById('prevBtn').textContent=d.prevBtn;
+  document.getElementById('continueBtn').textContent=d.continueBtn;
+  const bq=document.getElementById('backFromQuizBtn'); if(bq) bq.textContent=d.backFromQuiz || (lang==='ar'?'▶ العودة للبطاقات':'◀ Back to Cards');
+  document.getElementById('footerNote').textContent=d.footerNote;
+  document.getElementById('pocketHeading').textContent=d.pocketHeading;
+  document.getElementById('capsulesHeading').textContent=d.capsulesHeading;
+  document.getElementById('setHeading').textContent=d.setHeading;
+  document.getElementById('lblName').textContent=d.lblName;
+  document.getElementById('lblCountry').textContent=d.lblCountry;
+  const lj=document.getElementById('lblJourney'); if(lj && d.lblJourney) lj.textContent=d.lblJourney;
+  document.getElementById('lblSession').textContent=d.lblSession;
+  document.getElementById('saveSetBtn').textContent=d.saveSetBtn;
+  document.getElementById('privacyMini').textContent=d.privacyMini;
+  document.getElementById('aboutTitle').textContent=d.aboutTitle;
+  document.getElementById('aboutText').textContent=d.aboutText;
+  document.getElementById('servicesTitle').textContent=d.servicesTitle;
+  document.getElementById('servicesText').textContent=d.servicesText;
+  document.getElementById('privacyTitle').textContent=d.privacyTitle;
+  document.getElementById('privacyText').textContent=d.privacyText;
+  document.getElementById('guideTitle').textContent=d.guideTitle;
+  document.getElementById('guideText').textContent=d.guideText;
+  document.getElementById('certTitle').textContent=d.certTitle;
+  document.getElementById('certText').textContent=d.certText;
+  document.getElementById('noteHeading').textContent=d.noteHeading;
+  document.getElementById('noteHint').textContent=d.noteHint;
+  document.getElementById('saveNoteBtn').textContent=d.saveNoteBtn;
+  document.getElementById('groupHintHome').textContent=d.groupHint;
+  document.getElementById('groupHintStory').textContent=d.groupHint;
+  document.getElementById('copyBtnHome').textContent=d.copyBtn;
+  document.getElementById('copyBtnStory').textContent=d.copyBtn;
+  document.getElementById('groupBtnHome').textContent=d.groupBtn;
+  document.getElementById('groupBtnStory').textContent=d.groupBtn;
+  document.getElementById('storyNextBtn').textContent=d.storyNextBtn;
+  document.querySelectorAll('.nav button').forEach(btn=>{ const k=btn.getAttribute('data-nav'); if(d.nav[k]) btn.textContent=d.nav[k]; });
+  updateTimerLabel(); renderCertCard();
+}
+function toggleLang(){ lang=lang==='ar'?'en':'ar'; localStorage.setItem('ghiras_lang',lang); applyLanguageUI(); render(); renderPocket(); try{ renderCapsuleNotes(); }catch(_){} try{ renderCertCard(); }catch(_){} }
+function getJourneyStep(){
+  if(passedCapsules.length>=10) return 6;
+  if(currentPage==='note') return 5;
+  if(currentPage==='quiz') return 3;
+  if(phase==='story') return 4;
+  if(phase==='sentence') return 2;
+  return 1;
+}
+function renderJourney(){
+  const bar=document.getElementById('journeyBar'); if(!bar) return;
+  const d=i18n[lang]; const steps=d.journeySteps||["كلمة","جملتان","اختبار","قصة","وكيل غراس","شهادة"];
+  const cur=getJourneyStep(); journeyStep=cur;
+  const arrow = lang==='ar' ? '◀' : '▶';
+  bar.innerHTML = steps.map((s,i)=>{
+    const n=i+1; const cls = n<cur ? 'journey-step done' : n===cur ? 'journey-step current' : 'journey-step';
+    const mark = n<cur ? '✓' : String(n);
+    return '<div class="'+cls+'"><span class="num">'+mark+'</span>'+s+'</div>' + (n<steps.length ? '<span class="journey-arrow">'+arrow+'</span>' : '');
+  }).join('');
+}
+function render(){
+  const d=i18n[lang]; const w=getWordObj(); const s=getSentenceObj(); const nc=getNameCountry(); const theme=capsuleThemes[(capsule-1)%10]; const wisdom=getWisdom();
+  const wordNum=(idx%27)+1;
+  const feedbackStyle=lastSpeechMsg?'show':'';
+  const feedbackColor=lastSpeechOk===true?'speech-feedback--ok':lastSpeechOk===false?'speech-feedback--bad':'';
+  if(phase==='words'){
+    document.getElementById('mainCard').innerHTML = '<div class="sound-group"><button class="icon-btn" onclick="speak()" title="Listen">🔊</button><button class="icon-btn" onclick="practicePronunciation()">'+d.pronBtn+'</button></div><div class="eyebrow">'+d.capsuleWord+' '+capsule+' ('+(lang==='ar'?theme.ar:theme.en)+') — '+d.wordWord+' '+wordNum+' '+d.ofWord+' 27</div><h2>'+w[0]+'</h2><div class="mean">'+w[1]+'</div><div class="pron">'+w[2]+'</div><div class="speech-feedback '+feedbackStyle+' '+feedbackColor+'">'+lastSpeechMsg+'</div>';
+    document.getElementById('progressText').textContent = d.progPrefix+' '+capsule+' — '+d.wordWord+' '+wordNum+' '+d.ofWord+' 27';
+    document.getElementById('barFill').style.width = Math.round((wordNum/27)*100)+'%';
+    document.getElementById('nextBtn').textContent = d.nextBtn;
+  } else if(phase==='sentence'){
+    const s2=getSentenceObj2();
+    document.getElementById('mainCard').innerHTML = '<div class="sound-group"><button class="icon-btn" onclick="speakSentence()" title="Listen">🔊</button></div><div class="eyebrow">'+d.capsuleWord+' '+capsule+' — '+(d.sentencesLabel||d.sentenceLabel)+'</div><div class="meta stack--sm">'+(lang==='ar'?'الجملة 1':'Sentence 1')+'</div><h2 class="quiz-big">'+s[0]+'</h2><div class="mean">'+s[1]+'</div><div class="pron">'+s[2]+'</div><div class="meta stack">'+(lang==='ar'?'الجملة 2':'Sentence 2')+'</div><h2 class="quiz-big">'+s2[0]+'</h2><div class="mean">'+s2[1]+'</div><div class="pron">'+s2[2]+'</div><div class="wis">'+(lang==='ar'?'اقرأ الجملتين بصوتك، ثم ابدأ الاختبار.':'Read both sentences aloud, then start the quiz.')+'</div>';
+    document.getElementById('progressText').textContent = d.progPrefix+' '+capsule+' — '+(d.sentencesLabel||d.sentenceLabel);
+    document.getElementById('barFill').style.width='88%';
+    document.getElementById('nextBtn').textContent = d.quizStart;
+  } else if(phase==='story'){
+    const storyHtml = buildStoryHTML();
+    document.getElementById('mainCard').innerHTML = '<div class="eyebrow eyebrow--tight">'+d.storyLabel+'</div><div class="story stack">'+storyHtml+'</div><div class="stack"><button class="icon-btn" onclick="speakStory()">🔊 '+(lang==='ar'?'استمع للقصة':'Listen to story')+'</button></div><div class="small" style="text-align:start">English / المعنى بالعربي / النطق بحروف عربية — 3 أسطر واضحة</div>';
+    document.getElementById('progressText').textContent = d.progPrefix+' '+capsule+' — '+d.storyLabel;
+    document.getElementById('barFill').style.width='100%';
+    document.getElementById('nextBtn').textContent = d.storyNextBtn;
+  }
+  document.getElementById('storyActionsHome').style.display = phase==='story' ? 'block' : 'none';
+  const pb=document.getElementById('pocketBtn'); if(pb) pb.style.display = phase==='words' ? '' : 'none';
+  let st=''; for(let i=1;i<=10;i++){ const done=passedCapsules.includes(i)||i<capsule; st+='<span class="star '+(done?'done':'')+'">'+(done?'★':'☆')+'</span>'; } document.getElementById('stars').innerHTML=st;
+  let cl=''; for(let i=1;i<=10;i++){ const isDone=passedCapsules.includes(i); const status=isDone?d.completed:i===capsule?d.current:d.locked; const cls=isDone?'badge done':i===capsule?'badge':'badge locked'; cl+='<li><span>'+d.capsuleWord+' '+i+' — '+d.words27+'</span><span class="'+cls+'">'+status+'</span></li>'; } document.getElementById('capsuleList').innerHTML=cl;
+  renderJourney();
+  const storyFull = buildStoryHTML();
+  document.getElementById('storyBox').innerHTML = '<div class="quiz-head">'+(lang==='ar'?'القصة • مبسطة • متصلة':'Story • Simple • Connected')+'</div><div class="story stack">'+storyFull+'</div>';
+}
+function focusCurrentSpot(){ currentPage='home'; showPage('home',null); render(); document.getElementById('mainCard').scrollIntoView({behavior:'smooth',block:'center'}); toast(lang==='ar' ? 'مكانك المحفوظ: الكبسولة '+capsule : 'Saved spot: Capsule '+capsule); }
+function nextCard(){
+  currentPage='home';
+  lastSpeechMsg=''; lastSpeechOk=null;
+  if(phase==='words'){
+    if(idx<26){ idx++; saveState(); render(); }
+    else { phase='sentence'; journeyStep=2; saveState(); render(); }
+  } else if(phase==='sentence'){ startQuiz(); }
+  else if(phase==='story'){ journeyStep=5; showPage('note',null); }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevCard(){
+  currentPage='home';
+  lastSpeechMsg=''; lastSpeechOk=null;
+  if(phase==='words' && idx>0){ idx--; saveState(); render(); }
+  else if(phase==='words' && idx===0 && capsule>1){ capsule--; idx=26; phase='words'; saveState(); render(); }
+  else if(phase==='sentence'){ phase='words'; idx=26; journeyStep=1; saveState(); render(); }
+  else if(phase==='story'){ phase='sentence'; saveState(); render(); }
+}
+function addPocket(){
+  if(phase!=='words'){ toast(lang==='ar'?'جيبك للكلمة الحالية فقط':'Pocket is for the current word only'); return; }
+  const w=getWordObj(); let p=JSON.parse(localStorage.getItem('ghiras_pocket')||'[]');
+  if(!p.some(item=>(typeof item==='string'?item:item.en)===w[0])){ p.push({en:w[0],ar:w[1],pron:w[2]}); localStorage.setItem('ghiras_pocket',JSON.stringify(p)); renderPocket(); }
+  toast(i18n[lang].addedPocket+': '+w[0]);
+}
+function removePocket(wordEn){ let p=JSON.parse(localStorage.getItem('ghiras_pocket')||'[]').filter(item=>(typeof item==='string'?item:item.en)!==wordEn); localStorage.setItem('ghiras_pocket',JSON.stringify(p)); renderPocket(); }
+function renderPocket(){
+  let p=JSON.parse(localStorage.getItem('ghiras_pocket')||'[]');
+  document.getElementById('pocketList').innerHTML = p.length ? p.map(x=>{ const wordEn=typeof x==='string'?x:x.en; const label=typeof x==='string'?'<b>'+x+'</b>':'<div><b>'+x.en+'</b> <small class="pocket-meta">• '+x.ar+' ('+x.pron+')</small></div>'; const safe=wordEn.replace(/'/g,"\\'"); return '<li>'+label+'<div class="pocket-actions"><button class="icon-btn" onclick="speakWord(\''+safe+'\')">🔊</button><button class="icon-btn" onclick="removePocket(\''+safe+'\')">✕</button></div></li>'; }).join('') : '<li>'+i18n[lang].pocketEmpty+'</li>';
+}
+function getEnglishVoice(){ return getTargetVoice(); }
+function speakWord(word){ try{ if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){ toast(lang==='ar' ? 'المتصفح لا يدعم تشغيل الصوت، اقرأ النطق بحروف عربية.' : 'Audio playback not supported here, read the Arabic-letter pronunciation.'); return; } window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(word); u.lang=isChinese() ? 'zh-CN' : isArabicTarget() ? 'ar-SA' : 'en-US'; u.rate=0.85; u.pitch=1; const v=getEnglishVoice(); if(v) u.voice=v; u.onerror=()=>{}; window.speechSynthesis.speak(u); }catch(_){ toast(lang==='ar' ? 'تعذر تشغيل الصوت، استخدم النطق بحروف عربية.' : 'Could not play audio, use the Arabic-letter pronunciation.'); } }
+function speakStory(){ const nc=getNameCountry(); const text = lang==='ar' ? ('أنا '+nc.name+' من '+nc.country+'، في كبسولة '+capsule) : ('I am '+nc.name+' from '+nc.country+', in Capsule '+capsule); speakWord(text); }
+function speak(){ speakWord(getWordObj()[0]); }
+function speakSentence(){ speakWord(getSentenceObj()[0]+' '+getSentenceObj2()[0]); }
+function practicePronunciation(){
+  const targetWord=getWordObj()[0]; speakWord(targetWord);
+  const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRec){ lastSpeechOk=null; lastSpeechMsg=lang==='ar' ? 'تم تشغيل النطق لـ "'+targetWord+'". التعرف الصوتي غير مدعوم هنا، لكن التطبيق يكمل عاديا. قلد النطق واضغط التالي.' : 'Played pronunciation for "'+targetWord+'". Speech recognition not supported here, app continues normally. Repeat and tap Next.'; render(); return; }
+  try{
+    const rec=new SpeechRec(); rec.lang=isChinese() ? 'zh-CN' : isArabicTarget() ? 'ar-SA' : 'en-US'; rec.interimResults=false; rec.maxAlternatives=1;
+    lastSpeechOk=null; lastSpeechMsg=i18n[lang].listeningText; render();
+    rec.onresult=(event)=>{ try{ const spoken=(event.results[0][0].transcript||'').trim().toLowerCase(); const expected=targetWord.toLowerCase(); if(spoken.includes(expected)||expected.includes(spoken)){ lastSpeechOk=true; lastSpeechMsg=lang==='ar' ? 'ممتاز! نطقت "'+spoken+'" بشكل صحيح لكلمة "'+targetWord+'".' : 'Great! You said "'+spoken+'" for "'+targetWord+'".'; } else { lastSpeechOk=false; lastSpeechMsg=lang==='ar' ? 'سمعنا "'+spoken+'" — حاول مرة أخرى لكلمة "'+targetWord+'".' : 'Heard "'+spoken+'" — try again for "'+targetWord+'".'; } }catch(_){ lastSpeechOk=null; lastSpeechMsg=lang==='ar'?'تم تشغيل النطق، يمكنك المتابعة.':'Pronunciation played, you can continue.'; } render(); };
+    rec.onerror=()=>{ lastSpeechOk=false; lastSpeechMsg=lang==='ar'?'تعذر التقاط الصوت، يمكنك المتابعة بدون التعرف الصوتي. اضغط التالي.':'Could not capture audio, you can continue without recognition. Tap Next.'; render(); };
+    rec.onend=()=>{};
+    rec.start();
+  }catch(_){ lastSpeechOk=null; lastSpeechMsg=lang==='ar'?'تعذر بدء التعرف الصوتي، يمكنك المتابعة.':'Could not start recognition, you can continue.'; render(); }
+}
+function copyStory(){
+  const text=buildStoryText();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast(i18n[lang].copiedToast)).catch(()=>fallbackCopy(text)); }
+  else fallbackCopy(text);
+}
+function fallbackCopy(text){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); toast(i18n[lang].copiedToast); }catch(_){} document.body.removeChild(ta); }
+function startQuiz(){
+  currentPage='quiz'; journeyStep=3;
+  const pool=isChinese() ? capsulesChineseWords[(capsule-1)%10] : capsulesWords[(capsule-1)%10];
+  const indices=[...Array(pool.length).keys()].sort(()=>Math.random()-0.5).slice(0,10);
+  quizQuestions=indices.map(i=>{ const correct=pool[i]; const seen=new Set([correct[0]+'|'+correct[1]]); const distractors=[]; const shuffled=pool.filter((_,idx2)=>idx2!==i).sort(()=>Math.random()-0.5); for(const cand of shuffled){ const key=cand[0]+'|'+cand[1]; if(!seen.has(key)){ seen.add(key); distractors.push(cand); } if(distractors.length>=3) break; } const options=[correct,...distractors].sort(()=>Math.random()-0.5); const correctIndex=options.findIndex(o=>o[0]===correct[0] && o[1]===correct[1]); return {en:correct[0], answerAr:correct[1], options, correctIndex}; });
+  quizIndex=0; quizScore=0; quizAnswered=false; showPage('quiz',null); renderQuiz();
+}
+function renderQuiz(){
+  const card=document.getElementById('quizCard');
+  if(quizIndex>=quizQuestions.length){
+    const passed=quizScore>=7;
+    if(passed && !passedCapsules.includes(capsule)){ passedCapsules.push(capsule); phase='story'; currentPage='home'; journeyStep=4; saveState(); render(); }
+    card.innerHTML='<div class="quiz-head">'+(lang==='ar'?'نتيجة اختبار الكبسولة':'Capsule Quiz Result')+' '+capsule+'</div><h2 class="quiz-title">'+quizScore+' / 10</h2><p class="quiz-body">'+(passed?(lang==='ar'?'رائع! اجتزت الاختبار بنجاح، قصتك جاهزة. انسخها وسجلها في المجموعة.':'Awesome! You passed, your story is ready. Copy it and record it in the group.'):(lang==='ar'?'بداية طيبة! راجع الكلمات وحاول مجددا.':'Good start! Review the words and try again.'))+'</p><button class="btn btn-gold stack--lg" onclick="'+(passed?"showPage(\'story\',null)":'startQuiz()')+'">'+(passed?(lang==='ar'?'اذهب للقصة ◀':'Go to Story ▶'):(lang==='ar'?'إعادة الاختبار':'Retry Quiz'))+'</button>';
+    return;
+  }
+  const q=quizQuestions[quizIndex];
+  card.innerHTML='<div class="quiz-head">'+(lang==='ar'?'سؤال '+(quizIndex+1)+' من 10':'Question '+(quizIndex+1)+' of 10')+' • '+(lang==='ar'?'النقاط':'Score')+': '+quizScore+'</div><h2 class="stack">'+q.en+'</h2><p class="muted stack--sm">'+(lang==='ar'?'اختر المعنى الصحيح:':'Choose the right meaning:')+'</p><div class="stack">'+q.options.map((opt,idxOpt)=>'<button class="quiz-opt" onclick="answerQuiz('+idxOpt+', this)">'+opt[1]+'</button>').join('')+'</div>';
+}
+function answerQuiz(optIdx, btnEl){
+  if(quizAnswered) return; quizAnswered=true;
+  const q=quizQuestions[quizIndex]; const ci=(typeof q.correctIndex==='number'?q.correctIndex:q.options.findIndex(o=>o[0]===q.en && o[1]===q.answerAr)); const btns=document.querySelectorAll('.quiz-opt'); if(btns[ci]) btns[ci].classList.add('correct');
+  if(optIdx===ci){ quizScore++; toast(lang==='ar'?'إجابة صحيحة ✓':'Correct ✓'); } else { btnEl.classList.add('wrong'); toast((lang==='ar'?'الصحيح':'Answer')+': '+q.answerAr); }
+  setTimeout(()=>{ quizIndex++; quizAnswered=false; renderQuiz(); },850);
+}
+function renderCapsuleNotes(){
+  const notes=JSON.parse(localStorage.getItem('ghiras_notes')||'{}');
+  document.getElementById('capsuleNoteInput').value=notes[capsule]||'';
+  const keys=Object.keys(notes).filter(k=>notes[k]);
+  document.getElementById('savedNotesPreview').innerHTML=keys.length?keys.map(k=>'<div class="note-chip"><b>'+(lang==='ar'?'الكبسولة '+k:'Capsule '+k)+':</b> '+notes[k]+'</div>').join(''):'';
+}
+function saveCapsuleNote(){
+  if(!passedCapsules.includes(capsule)){ passedCapsules.push(capsule); saveState(); }
+  const val=document.getElementById('capsuleNoteInput').value.trim();
+  const notes=JSON.parse(localStorage.getItem('ghiras_notes')||'{}'); notes[capsule]=val; localStorage.setItem('ghiras_notes',JSON.stringify(notes)); renderCapsuleNotes();
+  if(capsule<10){ capsule++; idx=0; phase='words'; currentPage='home'; journeyStep=1; saveState(); render(); renderCertCard(); showPage('home',null); toast(lang==='ar' ? 'أحسنت! انتقلت إلى الكبسولة '+capsule : 'Great! Moved to Capsule '+capsule); }
+  else { idx=0; phase='words'; saveState(); render(); renderCertCard(); showPage('home',null); toast(lang==='ar'?'مبارك! أتممت الكبسولات العشر':'Congrats! All 10 capsules completed'); }
+}
+function showPage(n, btn){
+  if(n==='story' && phase!=='story' && !passedCapsules.includes(capsule)){ toast(i18n[lang].journeyNeedQuiz||''); showPage('home',null); return; }
+  if(n==='note' && phase!=='story' && !passedCapsules.includes(capsule)){ toast(i18n[lang].journeyNeedStory||''); showPage('home',null); return; }
+  currentPage=n; journeyStep=getJourneyStep();
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(e=>e.classList.remove('active'));
+  if(btn) btn.classList.add('active'); else { const m=document.querySelector('.nav button[data-nav="'+n+'"]'); if(m) m.classList.add('active'); }
+  document.getElementById('page-'+n).classList.add('active');
+  if(n==='pocket') renderPocket();
+  if(n==='settings'){ syncSettingsInputs(); renderCertCard(); }
+  if(n==='note') renderCapsuleNotes();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function syncSettingsInputs(){ document.getElementById('nameInput').value=sanitizeFirstName(localStorage.getItem('ghiras_name')||''); document.getElementById('countryInput').value=localStorage.getItem('ghiras_country')||''; document.getElementById('sessionSelect').value=String(sessionMin); const ts=document.getElementById('targetSelect'); if(ts) ts.value=targetLang; }
+function saveSettings(){
+  const firstOnly=sanitizeFirstName(document.getElementById('nameInput').value); const country=document.getElementById('countryInput').value.trim();
+  localStorage.setItem('ghiras_name',firstOnly); localStorage.setItem('ghiras_country',country); document.getElementById('nameInput').value=firstOnly; applyTargetSelect(); applySessionSelect(); render(); renderCertCard(); toast(i18n[lang].savedToast);
+}
+function applySessionSelect(){ const mins=parseInt(document.getElementById('sessionSelect').value,10)||10; const btnId=mins===20?'s20':mins===30?'s30':'s10'; setSession(mins, document.getElementById(btnId)); }
+function setSession(min, btn){ sessionMin=min; left=min*60; localStorage.setItem('ghiras_session_min', String(min)); document.querySelectorAll('.srow button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); updateTimerLabel(); startSessionTimer(); }
+function resetCurrentSession(){ left=sessionMin*60; updateTimerLabel(); startSessionTimer(); toast(lang==='ar'?'تمت إعادة ضبط مؤقت الجلسة':'Session timer restarted'); }
+function updateTimerLabel(){ const m=Math.max(0,Math.floor(left/60)); const s=Math.max(0,left%60); const d=i18n[lang]; document.getElementById('timerText').textContent=d.remainPrefix+': '+m+':'+String(s).padStart(2,'0')+' • '+d.remainSuffix; }
+function startSessionTimer(){ if(sessionTimer) clearInterval(sessionTimer); sessionTimer=setInterval(()=>{ if(document.hidden) return; left--; updateTimerLabel(); if(left<=0){ clearInterval(sessionTimer); sessionTimer=null; toast(lang==='ar' ? 'انتهت جلستك، نحترم وقتك — أكملت '+capsule+'، مكانك محفوظ' : 'Session complete, we respect your time — Capsule '+capsule+' saved'); } },1000); }
+function generateCertificateOnce(){
+  const fullEl=document.getElementById('certFullName'); const fatherEl=document.getElementById('certFatherName'); const titleEl=document.getElementById('certTitleInput');
+  const fullName=(fullEl?fullEl.value.trim():'') || sanitizeFirstName(localStorage.getItem('ghiras_name')) || '';
+  if(!fullName){ toast(lang==='ar'?'اكتب الاسم الكامل للشهادة أولا':'Enter full name for certificate first'); return; }
+  if(localStorage.getItem('ghiras_cert')){ renderCertCard(); return; }
+  const certId='GH-'+Math.floor(100000+Math.random()*900000);
+  localStorage.setItem('ghiras_cert', certId);
+  localStorage.setItem('ghiras_cert_date', new Date().toISOString().slice(0,10));
+  localStorage.setItem('ghiras_cert_fullname', fullName);
+  localStorage.setItem('ghiras_cert_father', fatherEl?fatherEl.value.trim():'');
+  localStorage.setItem('ghiras_cert_title', titleEl?titleEl.value.trim():'');
+  renderCertCard();
+  toast(lang==='ar'?'تم توليد الشهادة مرة واحدة وحفظت':'Certificate generated once and saved');
+}
+function sendCertificateViaWhatsApp(){
+  const cert=localStorage.getItem('ghiras_cert')||''; const date=localStorage.getItem('ghiras_cert_date')||'';
+  const full=localStorage.getItem('ghiras_cert_fullname')||getNameCountry().name;
+  const father=localStorage.getItem('ghiras_cert_father')||''; const title=localStorage.getItem('ghiras_cert_title')||'';
+  const msg=encodeURIComponent('طلب شهادة غراس\nالاسم: '+full+'\nاسم الأب: '+father+'\nاللقب: '+title+'\nرقم الشهادة: '+cert+'\nالتاريخ: '+date+'\nصفحة غراس: '+GHIRAS_FB_URL);
+  window.open('https://wa.me/'+ADMIN_WHATSAPP_WA+'?text='+msg, '_blank', 'noopener,noreferrer');
+}
+function renderCertCard(){
+  const cert=localStorage.getItem('ghiras_cert'); const certDate=localStorage.getItem('ghiras_cert_date')||'';
+  const nc=getNameCountry(); const done=passedCapsules.length; const isCompleted=done>=10;
+  const box=document.getElementById('certCardBox'); if(!box) return;
+  if(!isCompleted){
+    box.innerHTML = lang==='ar' ? '<div><b>حالة الإتمام:</b> '+done+' / 10 كبسولات</div><div class="cert-line">الشهادة تولد مرة واحدة فقط بعد إتمام 10 كبسولات. أكمل رحلتك وستظهر هنا.</div><div class="cert-line--strong"><b>الاسم الحالي:</b> '+nc.name+'</div>' : '<div><b>Progress:</b> '+done+' / 10 capsules</div><div class="cert-line">Certificate is generated only once after completing 10 capsules.</div><div class="cert-line--strong"><b>Current name:</b> '+nc.name+'</div>';
+    return;
+  }
+  if(!cert){
+    box.innerHTML = lang==='ar' ? '<div><b>مبارك! أكملت 10 كبسولات ✓</b></div><div class="stack--sm">الاسم الكامل للشهادة</div><input id="certFullName" placeholder="الاسم الكامل كما تريده في الشهادة"><div>اسم الأب</div><input id="certFatherName" placeholder="اسم الأب"><div>اللقب (اختياري)</div><input id="certTitleInput" placeholder="مثال: متعلم غراس"><button class="btn btn-gold stack--sm" onclick="generateCertificateOnce()">توليد الشهادة مرة واحدة</button><p class="small" style="text-align:start">تولد مرة واحدة فقط وتحفظ. لن تتغير عند إعادة فتح التطبيق.</p>' : '<div><b>Congrats! 10 capsules completed ✓</b></div><div class="stack--sm">Full name for certificate</div><input id="certFullName" placeholder="Full name as in certificate"><div>Father name</div><input id="certFatherName" placeholder="Father name"><div>Title (optional)</div><input id="certTitleInput" placeholder="e.g. Ghiras Learner"><button class="btn btn-gold stack--sm" onclick="generateCertificateOnce()">Generate certificate once</button><p class="small" style="text-align:start">Generated once and saved. It will not change on reopen.</p>';
+    return;
+  }
+  const full=localStorage.getItem('ghiras_cert_fullname')||nc.name; const father=localStorage.getItem('ghiras_cert_father')||''; const title=localStorage.getItem('ghiras_cert_title')||'';
+  box.innerHTML = lang==='ar' ? '<div><b>الرقم:</b> '+cert+' <small class="muted">(ولد مرة واحدة ومحفوظ)</small></div><div class="cert-line--strong"><b>الاسم الكامل:</b> '+full+'</div><div><b>اسم الأب:</b> '+(father||'—')+' • <b>اللقب:</b> '+(title||'—')+'</div><div><b>التاريخ:</b> '+certDate+' • <b>توقيع الإدارة:</b> غراس ✓</div><button class="btn btn-green stack" onclick="sendCertificateViaWhatsApp()">💬 طلب الشهادة عبر واتساب الإدارة</button>' : '<div><b>ID:</b> '+cert+' <small class="muted">(Generated once and saved)</small></div><div class="cert-line--strong"><b>Full name:</b> '+full+'</div><div><b>Father:</b> '+(father||'—')+' • <b>Title:</b> '+(title||'—')+'</div><div><b>Date:</b> '+certDate+' • <b>Admin signature:</b> Ghiras ✓</div><button class="btn btn-green stack" onclick="sendCertificateViaWhatsApp()">💬 Request certificate via Admin WhatsApp</button>';
+}
+// Certificate is NOT generated on first open. It is generated only once after completing 10 capsules, via generateCertificateOnce().
+const activeSessionBtn = sessionMin===20 ? document.getElementById('s20') : sessionMin===30 ? document.getElementById('s30') : document.getElementById('s10');
+document.querySelectorAll('.srow button').forEach(b=>b.classList.remove('on')); if(activeSessionBtn) activeSessionBtn.classList.add('on'); left=sessionMin*60;
+syncSettingsInputs(); applyLanguageUI(); render(); renderPocket(); startSessionTimer();
+try{ renderPaidList(); }catch(_){}
+</script>
+</body>
+</html>
