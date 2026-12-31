@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم غراس</title>
+<style>
+:root{--gold:#c09d7a;--gold2:#c4a07c;--ivory:#d3cdbf;--muted:#97a09d;--edge:rgba(184,152,117,.35)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#262d31 0%,#171c1f 55%,#121619 100%);color:var(--ivory);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.card{width:100%;max-width:520px;background:linear-gradient(180deg,rgba(42,50,53,.92),rgba(24,30,33,.95));border:1.5px solid var(--edge);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 30px 60px -30px rgba(8,10,11,.8)}
+h1{font-size:1.7rem;color:var(--gold2);margin:0 0 4px}.sub{color:var(--muted);margin:0 0 20px;line-height:1.9}
+label{display:block;text-align:start;font-weight:700;color:var(--gold2);margin:14px 2px 6px}
+input{width:100%;padding:14px;border-radius:16px;border:1.5px solid var(--edge);background:rgba(17,20,22,.85);color:var(--ivory);font-size:1.1rem;text-align:center;outline:none}
+input:focus{border-color:var(--gold)}
+.btn{width:100%;margin-top:14px;padding:15px;border-radius:999px;border:1.5px solid var(--edge);background:linear-gradient(180deg,#bc9975,#a07a5a);color:#26201a;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:inherit}
+.btn-quiet{background:transparent;color:var(--ivory)}
+.toggle{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.toggle .lbl2{font-weight:700;color:var(--muted);font-size:.95rem}
+.seg{display:flex;align-items:center;border:1.5px solid var(--edge);border-radius:999px;padding:3px;background:rgba(30,34,37,.88)}
+.seg button{height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--gold);color:#26201a}
+.num{color:var(--muted);margin:18px 0 0;line-height:1.9}.num b{color:var(--gold2)}
+.msg{min-height:28px;margin:12px 0 0;font-weight:700;color:var(--gold2)}
+.agent{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge);text-align:start;line-height:2;color:var(--muted)}
+.agent h2{font-size:1.15rem;color:var(--gold2);margin:0 0 6px;text-align:center}
+.agent p{margin:0}
+.app{border:1px solid var(--edge);border-radius:18px;padding:14px;margin-top:12px;background:rgba(17,20,22,.55)}
+.app b{color:var(--gold2)}
+.app a{color:var(--gold2);word-break:break-all}
+.code{direction:ltr;text-align:center;font-size:1.25rem;font-weight:800;letter-spacing:1px;color:var(--gold2);border:1px dashed var(--edge);border-radius:14px;padding:10px;margin-top:10px;user-select:all}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;padding:11px 4px;border-radius:999px;border:1.5px solid var(--edge);background:transparent;color:var(--ivory);font-weight:800;cursor:pointer;font-family:inherit}
+.row button.ok{background:linear-gradient(180deg,#bc9975,#a07a5a);color:#26201a}
+a.open{display:block;margin-top:14px;color:var(--gold2);font-weight:700;text-decoration:none}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>لوحة تحكم غراس</h1>
+<p class="sub">للإدارة فقط</p>
+<section id="gate">
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" dir="ltr" autocomplete="username">
+<label for="pw">كلمة المرور</label>
+<input id="pw" type="password" dir="ltr" autocomplete="current-password">
+<button class="btn" id="enter" type="button">دخول</button>
+<p class="msg" id="gateMsg"></p>
+</section>
+<section id="panel" class="hidden">
+<div class="toggle">
+<span class="lbl2">المتواجد الآن</span>
+<div class="seg" role="group" aria-label="المتواجد الآن">
+<button type="button" id="btnAmir">أمير</button>
+<button type="button" id="btnJalal">جلال الدين</button>
+</div>
+</div>
+<p class="num">رقم واتساب الإدارة الحالي:<br><b dir="ltr" id="waNum"></b></p>
+<p class="msg" id="panelMsg"></p>
+<div class="agent">
+<h2>طلبات القصص</h2>
+<div id="apps"><p style="text-align:center">جارٍ التحميل…</p></div>
+<button class="btn btn-quiet" id="refresh" type="button">تحديث الطلبات</button>
+</div>
+<div class="agent">
+<h2>أكواد التفعيل</h2>
+<p>كود واحد يفتح التسع، مرة واحدة، لجهاز واحد. يظهر الكود مرة واحدة فقط عند الإصدار.</p>
+<label for="issuedFor">لمن الكود؟ (اختياري)</label>
+<input id="issuedFor" type="text" placeholder="اسم المتدرب أو الوكيل">
+<div class="row">
+<button type="button" class="ok" id="issue1">إصدار كود</button>
+<button type="button" id="issue10">إصدار 10 للوكيل</button>
+</div>
+<div id="issuedCodes"></div>
+<p class="num" id="codeCounts"></p>
+</div>
+<div class="agent">
+<h2>وكيل غراس</h2>
+<p>يصبح وكيلًا بعد إكمال التدريب وتعليم غيره وموافقة الإدارة.</p>
+<p>حصته 10 أكواد بالأمانة، لا مقدمًا.</p>
+<p>له 7 ريالات من كل كود، ولغراس 20 ريالًا.</p>
+<p>التوريد خلال أسبوع.</p>
+<p>كلمات السر بيد أمير وحده، يقدمها لجلال وللوكلاء.</p>
+</div>
+<a class="open" href="#" id="openGhiras">فتح غراس</a>
+<button class="btn btn-quiet" id="close" type="button">إغلاق اللوحة</button>
+</section>
+</main>
+<script>
+var SB_URL="https://cokubzowdmudffwnznzy.supabase.co";
+var SB_KEY="sb_publishable_Ro5SFiZ9RIn9C4b2UyeSCw_4tsREpso";
+var token=null,presence="path1";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+async function api(path,opts){
+  opts=opts||{};var h={"apikey":SB_KEY,"Content-Type":"application/json"};
+  if(token)h["Authorization"]="Bearer "+token;
+  var r=await fetch(SB_URL+path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined});
+  var t=await r.text();var d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}
+  if(!r.ok)throw new Error((d&&(d.message||d.msg||d.error_description))||("خطأ "+r.status));
+  return d;
+}
+function render(){
+  document.getElementById("btnAmir").className=presence==="path1"?"on":"";
+  document.getElementById("btnJalal").className=presence==="path2"?"on":"";
+  document.getElementById("waNum").textContent=presence==="path2"?"967773147520":"967775657914";
+}
+async function loadPresence(){presence=await api("/rest/v1/rpc/get_presence",{method:"POST",body:{}});render()}
+async function setPresence(p){
+  var m=document.getElementById("panelMsg");m.textContent="جارٍ الحفظ…";
+  try{presence=await api("/rest/v1/rpc/set_presence",{method:"POST",body:{p_active_path:p}});render();
+  m.textContent=p==="path2"?"سُجّل التواجد: جلال الدين":"سُجّل التواجد: أمير";}
+  catch(e){m.textContent="تعذّر الحفظ: "+e.message}
+}
+var STATUS={pending:"بانتظار المراجعة",correction:"طُلب تصحيح",approved:"معتمد",rejected:"مرفوض"};
+async function loadApps(){
+  var box=document.getElementById("apps");
+  try{
+    var rows=await api("/rest/v1/agent_applications?select=*&order=created_at.desc");
+    if(!rows.length){box.innerHTML='<p style="text-align:center">لا طلبات بعد.</p>';return}
+    box.innerHTML=rows.map(function(a){
+      var open=(a.status==="pending"||a.status==="correction");
+      return '<div class="app"><p><b>'+esc(a.applicant_name)+'</b>'+(a.country?' — '+esc(a.country):'')+'</p>'
+      +'<p>الكبسولة: '+esc(a.capsule_title)+'</p>'
+      +'<p>الحالة: <b>'+esc(STATUS[a.status]||a.status)+'</b></p>'
+      +(a.correction_reason?'<p>سبب التصحيح: '+esc(a.correction_reason)+'</p>':'')
+      +(a.teach_note?'<p>علّم غيره: '+esc(a.teach_note)+'</p>':'')
+      +'<p><a href="'+esc(a.story_link)+'" target="_blank" rel="noopener">فتح رابط القصة</a></p>'
+      +(open?'<div class="row"><button type="button" class="ok" data-act="approved" data-id="'+a.id+'">اعتماد</button>'
+      +'<button type="button" data-act="correction" data-id="'+a.id+'">طلب تصحيح</button>'
+      +'<button type="button" data-act="rejected" data-id="'+a.id+'">رفض</button></div>':'')
+      +'</div>';
+    }).join("");
+    box.querySelectorAll("button[data-act]").forEach(function(b){b.onclick=function(){review(b.dataset.id,b.dataset.act)}});
+  }catch(e){box.innerHTML='<p style="text-align:center">تعذّر تحميل الطلبات: '+esc(e.message)+'</p>'}
+}
+async function review(id,status){
+  var reason=null;
+  if(status==="correction"){reason=prompt("اكتب سبب التصحيح كما سيصل المتدرب:");if(!reason||reason.trim().length<3)return}
+  var m=document.getElementById("panelMsg");m.textContent="جارٍ الحفظ…";
+  try{await api("/rest/v1/rpc/review_agent_application",{method:"POST",body:{p_application_id:id,p_status:status,p_correction_reason:reason}});
+  m.textContent="تم الحفظ.";loadApps();}
+  catch(e){m.textContent="تعذّر الحفظ: "+e.message}
+}
+var lastCodes=[];
+async function loadCodeCounts(){
+  try{
+    var rows=await api("/rest/v1/activation_codes?select=status");
+    var issued=rows.filter(function(r){return r.status==="issued"}).length;
+    var redeemed=rows.filter(function(r){return r.status==="redeemed"}).length;
+    document.getElementById("codeCounts").textContent="بانتظار التفعيل: "+issued+" • مُفعّلة: "+redeemed;
+  }catch(e){document.getElementById("codeCounts").textContent=""}
+}
+async function issueCodes(count){
+  var m=document.getElementById("panelMsg");m.textContent="جارٍ الإصدار…";
+  try{
+    var codes=await api("/rest/v1/rpc/issue_activation_codes",{method:"POST",body:{p_count:count,p_issued_for:document.getElementById("issuedFor").value.trim()||null}});
+    lastCodes=Array.isArray(codes)?codes:[];
+    document.getElementById("issuedCodes").innerHTML=lastCodes.map(function(c){return '<div class="code">'+esc(c)+'</div>'}).join("")
+      +(lastCodes.length?'<div class="row"><button type="button" class="ok" id="copyCodes">نسخ '+(lastCodes.length>1?"الأكواد":"الكود")+'</button></div>':"");
+    var cb=document.getElementById("copyCodes");
+    if(cb)cb.onclick=function(){
+      var txt=lastCodes.join("\n");
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){m.textContent="نُسخ. أرسله الآن."},function(){prompt("انسخ:",txt)})}
+      else prompt("انسخ:",txt);
+    };
+    m.textContent="صدر. انسخه الآن، لن يظهر مرة أخرى.";
+    loadCodeCounts();
+  }catch(e){m.textContent="تعذّر الإصدار: "+e.message}
+}
+async function enter(){
+  var m=document.getElementById("gateMsg");m.textContent="جارٍ الدخول…";
+  try{
+    var d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:{email:document.getElementById("email").value.trim(),password:document.getElementById("pw").value}});
+    token=d.access_token;
+    var admins=await api("/rest/v1/admin_profiles?select=role");
+    if(!admins.length){token=null;m.textContent="هذا الحساب غير مسجّل في إدارة غراس.";return}
+    document.getElementById("pw").value="";m.textContent="";
+    document.getElementById("gate").className="hidden";
+    document.getElementById("panel").className="";
+    await loadPresence();loadApps();loadCodeCounts();
+  }catch(e){token=null;m.textContent="تعذّر الدخول: البريد أو كلمة المرور غير صحيحة، أو لا اتصال."}
+}
+document.getElementById("enter").onclick=enter;
+document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")enter()});
+document.getElementById("btnAmir").onclick=function(){setPresence("path1")};
+document.getElementById("btnJalal").onclick=function(){setPresence("path2")};
+document.getElementById("refresh").onclick=loadApps;
+document.getElementById("issue1").onclick=function(){issueCodes(1)};
+document.getElementById("issue10").onclick=function(){issueCodes(10)};
+document.getElementById("openGhiras").onclick=function(e){e.preventDefault();location.href="index"+".html"};
+document.getElementById("close").onclick=function(){token=null;document.getElementById("panel").className="hidden";document.getElementById("gate").className="";document.getElementById("gateMsg").textContent=""};
+</script>
+</body>
+</html>
