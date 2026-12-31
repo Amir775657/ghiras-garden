@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم غراس</title>
+<style>
+:root{--gold:#c09d7a;--gold2:#c4a07c;--ivory:#d3cdbf;--muted:#97a09d;--edge:rgba(184,152,117,.35)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#262d31 0%,#171c1f 55%,#121619 100%);color:var(--ivory);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.card{width:100%;max-width:520px;background:linear-gradient(180deg,rgba(42,50,53,.92),rgba(24,30,33,.95));border:1.5px solid var(--edge);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 30px 60px -30px rgba(8,10,11,.8)}
+h1{font-size:1.7rem;color:var(--gold2);margin:0 0 4px}.sub{color:var(--muted);margin:0 0 20px;line-height:1.9}
+label{display:block;text-align:start;font-weight:700;color:var(--gold2);margin:14px 2px 6px}
+input{width:100%;padding:14px;border-radius:16px;border:1.5px solid var(--edge);background:rgba(17,20,22,.85);color:var(--ivory);font-size:1.1rem;text-align:center;outline:none}
+input:focus{border-color:var(--gold)}
+.btn{width:100%;margin-top:14px;padding:15px;border-radius:999px;border:1.5px solid var(--edge);background:linear-gradient(180deg,#bc9975,#a07a5a);color:#26201a;font-size:1.1rem;font-weight:800;cursor:pointer;font-family:inherit}
+.btn-quiet{background:transparent;color:var(--ivory)}
+.toggle{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.toggle .lbl2{font-weight:700;color:var(--muted);font-size:.95rem}
+.seg{display:flex;align-items:center;border:1.5px solid var(--edge);border-radius:999px;padding:3px;background:rgba(30,34,37,.88)}
+.seg button{height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--gold);color:#26201a}
+.num{color:var(--muted);margin:18px 0 0;line-height:1.9}.num b{color:var(--gold2)}
+.msg{min-height:28px;margin:12px 0 0;font-weight:700;color:var(--gold2)}
+.agent{margin-top:18px;padding-top:16px;border-top:1px solid var(--edge);text-align:start;line-height:2;color:var(--muted)}
+.agent h2{font-size:1.15rem;color:var(--gold2);margin:0 0 6px;text-align:center}
+.agent p{margin:0}
+.app{border:1px solid var(--edge);border-radius:18px;padding:14px;margin-top:12px;background:rgba(17,20,22,.55)}
+.app b{color:var(--gold2)}
+.app a{color:var(--gold2);word-break:break-all}
+.code{direction:ltr;text-align:center;font-size:1.25rem;font-weight:800;letter-spacing:1px;color:var(--gold2);border:1px dashed var(--edge);border-radius:14px;padding:10px;margin-top:10px;user-select:all}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;padding:11px 4px;border-radius:999px;border:1.5px solid var(--edge);background:transparent;color:var(--ivory);font-weight:800;cursor:pointer;font-family:inherit}
+.row button.ok{background:linear-gradient(180deg,#bc9975,#a07a5a);color:#26201a}
+a.open{display:block;margin-top:14px;color:var(--gold2);font-weight:700;text-decoration:none}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>لوحة تحكم غراس</h1>
+<p class="sub">للإدارة فقط</p>
+<section id="gate">
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" dir="ltr" autocomplete="username">
+<label for="pw">كلمة المرور</label>
+<input id="pw" type="password" dir="ltr" autocomplete="current-password">
+<button class="btn" id="enter" type="button">دخول</button>
+<p class="msg" id="gateMsg"></p>
+</section>
+<section id="panel" class="hidden">
+<div class="toggle">
+<span class="lbl2">المتواجد الآن</span>
+<div class="seg" role="group" aria-label="المتواجد الآن">
+<button type="button" id="btnAmir">أمير</button>
+<button type="button" id="btnJalal">جلال الدين</button>
+</div>
+</div>
+<p class="num">رقم واتساب الإدارة الحالي:<br><b dir="ltr" id="waNum"></b></p>
+<p class="num" id="who"></p>
+<p class="msg" id="panelMsg"></p>
+<div class="agent">
+<h2>طلبات القصص</h2>
+<div id="apps"><p style="text-align:center">جارٍ التحميل…</p></div>
+<button class="btn btn-quiet" id="refresh" type="button">تحديث الطلبات</button>
+<button class="btn btn-quiet" id="notify" type="button">تفعيل تنبيه الطلب الجديد</button>
+</div>
+<div class="agent">
+<h2>أكواد التفعيل</h2>
+<p>كود واحد يفتح التسع، مرة واحدة، لجهاز واحد. يظهر الكود مرة واحدة فقط عند الإصدار.</p>
+<label for="issuedFor">لمن الكود؟ (اختياري)</label>
+<input id="issuedFor" type="text" placeholder="اسم المتدرب أو الوكيل">
+<div class="row">
+<button type="button" class="ok" id="issue1">إصدار كود</button>
+<button type="button" id="issue10">إصدار 10 للوكيل</button>
+</div>
+<div id="issuedCodes"></div>
+<p class="num" id="codeCounts"></p>
+<div id="codeList"></div>
+</div>
+<div class="agent">
+<h2>سجل العمليات</h2>
+<div id="auditList"><p style="text-align:center">جارٍ التحميل…</p></div>
+</div>
+<div class="agent hidden" id="ownerBox">
+<h2>إدارة الدخول</h2>
+<p>حساب مستقل لجلال الدين، بكلمة سر مؤقتة تقدمها له أنت.</p>
+<label for="execEmail">بريد جلال الدين</label>
+<input id="execEmail" type="email" dir="ltr" autocomplete="off">
+<label for="execPw">كلمة سر مؤقتة</label>
+<input id="execPw" type="password" dir="ltr" autocomplete="new-password">
+<button class="btn" id="createExec" type="button">إنشاء حساب المدير وربطه</button>
+</div>
+<div class="agent">
+<h2>وكيل غراس</h2>
+<p>يصبح وكيلًا بعد إكمال التدريب وتعليم غيره وموافقة الإدارة.</p>
+<p>حصته 10 أكواد بالأمانة، لا مقدمًا.</p>
+<p>له 7 ريالات من كل كود، ولغراس 20 ريالًا.</p>
+<p>التوريد خلال أسبوع.</p>
+<p>كلمات السر بيد أمير وحده، يقدمها لجلال وللوكلاء.</p>
+</div>
+<a class="open" href="#" id="openGhiras">فتح غراس</a>
+<button class="btn btn-quiet" id="close" type="button">إغلاق اللوحة</button>
+</section>
+</main>
+<script>
+var SB_URL="https://cokubzowdmudffwnznzy.supabase.co";
+var SB_KEY="sb_publishable_Ro5SFiZ9RIn9C4b2UyeSCw_4tsREpso";
+var token=null,presence="path1",myRole=null,adminNames={},pendingSeen=null,pollTimer=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmtDate(d){if(!d)return"";try{return new Date(d).toLocaleString("ar",{day:"numeric",month:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+function adminLabel(n,r){if(n==="owner"||r==="owner")return"أمير";if(n==="executive"||r==="executive")return"جلال الدين";return n||""}
+async function api(path,opts){
+  opts=opts||{};var h={"apikey":SB_KEY,"Content-Type":"application/json"};
+  if(token)h["Authorization"]="Bearer "+token;
+  var r=await fetch(SB_URL+path,{method:opts.method||"GET",headers:h,body:opts.body?JSON.stringify(opts.body):undefined});
+  var t=await r.text();var d=null;try{d=t?JSON.parse(t):null}catch(e){d=t}
+  if(!r.ok)throw new Error((d&&(d.message||d.msg||d.error_description))||("خطأ "+r.status));
+  return d;
+}
+function render(){
+  document.getElementById("btnAmir").className=presence==="path1"?"on":"";
+  document.getElementById("btnJalal").className=presence==="path2"?"on":"";
+  document.getElementById("waNum").textContent=presence==="path2"?"967773147520":"967775657914";
+}
+async function loadPresence(){presence=await api("/rest/v1/rpc/get_presence",{method:"POST",body:{}});render()}
+async function setPresence(p){
+  var m=document.getElementById("panelMsg");m.textContent="جارٍ الحفظ…";
+  try{presence=await api("/rest/v1/rpc/set_presence",{method:"POST",body:{p_active_path:p}});render();
+  m.textContent=p==="path2"?"سُجّل التواجد: جلال الدين":"سُجّل التواجد: أمير";loadAudit();}
+  catch(e){m.textContent="تعذّر الحفظ: "+e.message}
+}
+var STATUS={pending:"بانتظار المراجعة",correction:"طُلب تصحيح",approved:"معتمد",rejected:"مرفوض"};
+async function loadApps(){
+  var box=document.getElementById("apps");
+  try{
+    var rows=await api("/rest/v1/agent_applications?select=*&order=created_at.desc");
+    var pending=rows.filter(function(a){return a.status==="pending"}).length;
+    document.title=(pending?"("+pending+") ":"")+"لوحة تحكم غراس";
+    if(pendingSeen!==null&&pending>pendingSeen)notifyNew(pending-pendingSeen);
+    pendingSeen=pending;
+    if(!rows.length){box.innerHTML='<p style="text-align:center">لا طلبات بعد.</p>';return}
+    box.innerHTML=rows.map(function(a){
+      var open=(a.status==="pending"||a.status==="correction");
+      return '<div class="app"><p><b>'+esc(a.applicant_name)+'</b>'+(a.country?' — '+esc(a.country):'')+'</p>'
+      +'<p>الكبسولة: '+esc(a.capsule_title)+'</p>'
+      +'<p>الحالة: <b>'+esc(STATUS[a.status]||a.status)+'</b></p>'
+      +(a.correction_reason?'<p>سبب التصحيح: '+esc(a.correction_reason)+'</p>':'')
+      +(a.teach_note?'<p>'+esc(a.teach_note)+'</p>':'')
+      +'<p>رمز القصة: <b dir="ltr">'+esc(a.story_code)+'</b> • '+esc(fmtDate(a.created_at))+'</p>'
+      +'<p><a href="'+esc(a.story_link)+'" target="_blank" rel="noopener">فتح رابط القصة</a></p>'
+      +(open?'<div class="row"><button type="button" class="ok" data-act="approved" data-id="'+a.id+'">اعتماد</button>'
+      +'<button type="button" data-act="correction" data-id="'+a.id+'">طلب تصحيح</button>'
+      +'<button type="button" data-act="rejected" data-id="'+a.id+'">رفض</button></div>':'')
+      +'</div>';
+    }).join("");
+    box.querySelectorAll("button[data-act]").forEach(function(b){b.onclick=function(){review(b.dataset.id,b.dataset.act)}});
+  }catch(e){box.innerHTML='<p style="text-align:center">تعذّر تحميل الطلبات: '+esc(e.message)+'</p>'}
+}
+async function review(id,status){
+  var reason=null;
+  if(status==="correction"){reason=prompt("اكتب سبب التصحيح كما سيصل المتدرب:");if(!reason||reason.trim().length<3)return}
+  var m=document.getElementById("panelMsg");m.textContent="جارٍ الحفظ…";
+  try{await api("/rest/v1/rpc/review_agent_application",{method:"POST",body:{p_application_id:id,p_status:status,p_correction_reason:reason}});
+  m.textContent="تم الحفظ.";loadApps();loadAudit();}
+  catch(e){m.textContent="تعذّر الحفظ: "+e.message}
+}
+var lastCodes=[];
+var CODE_STATUS={issued:"بانتظار التفعيل",redeemed:"مُفعّلة",revoked:"ملغية"};
+var TRACK_LABEL={en:"إنجليزية",ar:"عربية",zh:"صينية"};
+async function loadCodeCounts(){
+  try{
+    var rows=await api("/rest/v1/activation_codes?select=status");
+    var issued=rows.filter(function(r){return r.status==="issued"}).length;
+    var redeemed=rows.filter(function(r){return r.status==="redeemed"}).length;
+    var revoked=rows.filter(function(r){return r.status==="revoked"}).length;
+    document.getElementById("codeCounts").textContent="بانتظار التفعيل: "+issued+" • مُفعّلة: "+redeemed+(revoked?" • ملغية: "+revoked:"");
+  }catch(e){document.getElementById("codeCounts").textContent=""}
+  loadCodeList();
+}
+async function loadCodeList(){
+  var box=document.getElementById("codeList");
+  try{
+    var rows=await api("/rest/v1/activation_codes?select=id,status,issued_for,issued_at,redeemed_at,track&order=issued_at.desc&limit=30");
+    if(!rows.length){box.innerHTML="";return}
+    box.innerHTML=rows.map(function(r){
+      return '<div class="app"><p><b>'+esc(CODE_STATUS[r.status]||r.status)+'</b>'+(r.issued_for?' — '+esc(r.issued_for):' — بلا اسم')+'</p>'
+      +'<p>صدر: '+esc(fmtDate(r.issued_at))+(r.redeemed_at?' • فُعّل: '+esc(fmtDate(r.redeemed_at)):'')+(r.track?' • المسار: '+esc(TRACK_LABEL[r.track]||r.track):'')+'</p>'
+      +(r.status==="issued"?'<div class="row"><button type="button" data-revoke="'+r.id+'">إلغاء هذا الكود</button></div>':'')
+      +'</div>';
+    }).join("");
+    box.querySelectorAll("button[data-revoke]").forEach(function(b){b.onclick=function(){revokeCode(b.dataset.revoke)}});
+  }catch(e){box.innerHTML=""}
+}
+async function revokeCode(id){
+  if(!confirm("إلغاء هذا الكود نهائيًا؟ لن يعمل بعدها."))return;
+  var m=document.getElementById("panelMsg");m.textContent="جارٍ الإلغاء…";
+  try{
+    var ok=await api("/rest/v1/rpc/revoke_activation_code",{method:"POST",body:{p_code_id:id}});
+    m.textContent=ok?"أُلغي الكود.":"تعذّر الإلغاء: ربما فُعّل الكود.";
+    loadCodeCounts();loadAudit();
+  }catch(e){m.textContent="تعذّر الإلغاء: "+e.message}
+}
+var AUDIT_LABEL={set_presence:"بدّل التواجد",submit_application:"وصل طلب قصة",resubmit_application:"أعاد إرسال قصته بعد تصحيح",review_application:"راجع طلب قصة",issue_activation_codes:"أصدر أكوادًا",revoke_activation_code:"ألغى كودًا",redeem_activation_code:"فُعّل كود",register_admin:"ربط حساب إدارة"};
+async function loadAudit(){
+  var box=document.getElementById("auditList");if(!box||!token)return;
+  try{
+    var admins=await api("/rest/v1/admin_profiles?select=user_id,role,display_name");
+    adminNames={};admins.forEach(function(a){adminNames[a.user_id]=adminLabel(a.display_name,a.role)});
+    var rows=await api("/rest/v1/audit_log?select=actor,action,details,created_at&order=created_at.desc&limit=20");
+    if(!rows.length){box.innerHTML='<p style="text-align:center">لا عمليات بعد.</p>';return}
+    box.innerHTML=rows.map(function(r){
+      var who=r.actor?(adminNames[r.actor]||"إدارة"):"متدرب";
+      var extra="";
+      if(r.action==="set_presence")extra=r.details&&r.details.active_path==="path2"?" إلى جلال الدين":" إلى أمير";
+      if(r.action==="issue_activation_codes"&&r.details)extra=": "+(r.details.count||"")+(r.details.issued_for?" لـ"+r.details.issued_for:"");
+      if(r.action==="review_application"&&r.details)extra=": "+(STATUS[r.details.status]||r.details.status||"");
+      if(r.action==="redeem_activation_code"&&r.details&&r.details.track)extra=" في مسار "+(TRACK_LABEL[r.details.track]||r.details.track);
+      return '<div class="app"><p><b>'+esc(who)+'</b> '+esc(AUDIT_LABEL[r.action]||r.action)+esc(extra)+'</p><p>'+esc(fmtDate(r.created_at))+'</p></div>';
+    }).join("");
+  }catch(e){box.innerHTML='<p style="text-align:center">تعذّر تحميل السجل.</p>'}
+}
+function notifyNew(n){
+  var m=document.getElementById("panelMsg");
+  m.textContent=n===1?"وصل طلب قصة جديد ينتظر قرارك.":"وصلت "+n+" طلبات قصص جديدة تنتظر قرارك.";
+  try{if(window.Notification&&Notification.permission==="granted")new Notification("غراس",{body:m.textContent})}catch(e){}
+  try{if(navigator.vibrate)navigator.vibrate(200)}catch(e){}
+}
+async function createExec(){
+  var m=document.getElementById("panelMsg");
+  var email=document.getElementById("execEmail").value.trim();
+  var pw=document.getElementById("execPw").value;
+  if(!email||pw.length<8){m.textContent="اكتب بريد جلال الدين وكلمة سر مؤقتة من 8 أحرف فأكثر.";return}
+  m.textContent="جارٍ إنشاء حساب المدير…";
+  try{
+    var r=await fetch(SB_URL+"/auth/v1/signup",{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pw})});
+    if(!r.ok){var t=await r.text();if(!/already|registered|exists/i.test(t))throw new Error(t.slice(0,120))}
+    await api("/rest/v1/rpc/register_admin_by_email",{method:"POST",body:{p_email:email,p_role:"executive",p_display_name:"جلال الدين"}});
+    document.getElementById("execPw").value="";
+    m.textContent="تم ربط حساب جلال الدين. قدّم له كلمة السر المؤقتة، وإن وصلته رسالة تأكيد فليؤكدها أولًا.";
+    loadAudit();
+  }catch(e){m.textContent="تعذّر إنشاء الحساب: "+e.message}
+}
+async function issueCodes(count){
+  var m=document.getElementById("panelMsg");m.textContent="جارٍ الإصدار…";
+  try{
+    var codes=await api("/rest/v1/rpc/issue_activation_codes",{method:"POST",body:{p_count:count,p_issued_for:document.getElementById("issuedFor").value.trim()||null}});
+    lastCodes=Array.isArray(codes)?codes:[];
+    document.getElementById("issuedCodes").innerHTML=lastCodes.map(function(c){return '<div class="code">'+esc(c)+'</div>'}).join("")
+      +(lastCodes.length?'<div class="row"><button type="button" class="ok" id="copyCodes">نسخ '+(lastCodes.length>1?"الأكواد":"الكود")+'</button></div>':"");
+    var cb=document.getElementById("copyCodes");
+    if(cb)cb.onclick=function(){
+      var txt=lastCodes.join("\n");
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){m.textContent="نُسخ. أرسله الآن."},function(){prompt("انسخ:",txt)})}
+      else prompt("انسخ:",txt);
+    };
+    m.textContent="صدر. انسخه الآن، لن يظهر مرة أخرى.";
+    loadCodeCounts();loadAudit();
+  }catch(e){m.textContent="تعذّر الإصدار: "+e.message}
+}
+async function enter(){
+  var m=document.getElementById("gateMsg");m.textContent="جارٍ الدخول…";
+  try{
+    var d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:{email:document.getElementById("email").value.trim(),password:document.getElementById("pw").value}});
+    token=d.access_token;
+    var admins=await api("/rest/v1/admin_profiles?select=user_id,role,display_name");
+    var me=null;admins.forEach(function(a){if(d.user&&a.user_id===d.user.id)me=a});
+    if(!me){token=null;m.textContent="هذا الحساب غير مسجّل في إدارة غراس.";return}
+    myRole=me.role;
+    document.getElementById("who").textContent="دخلت بصفة: "+adminLabel(me.display_name,me.role)+(me.role==="owner"?" (المؤسس)":" (المدير التنفيذي)");
+    document.getElementById("ownerBox").className=me.role==="owner"?"agent":"agent hidden";
+    document.getElementById("pw").value="";m.textContent="";
+    document.getElementById("gate").className="hidden";
+    document.getElementById("panel").className="";
+    await loadPresence();loadApps();loadCodeCounts();loadAudit();
+    if(pollTimer)clearInterval(pollTimer);
+    pollTimer=setInterval(function(){if(token)loadApps()},60000);
+  }catch(e){token=null;m.textContent="تعذّر الدخول: البريد أو كلمة المرور غير صحيحة، أو لا اتصال."}
+}
+document.getElementById("enter").onclick=enter;
+document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")enter()});
+document.getElementById("btnAmir").onclick=function(){setPresence("path1")};
+document.getElementById("btnJalal").onclick=function(){setPresence("path2")};
+document.getElementById("refresh").onclick=loadApps;
+document.getElementById("notify").onclick=function(){
+  var m=document.getElementById("panelMsg");
+  if(!window.Notification){m.textContent="هذا المتصفح لا يدعم التنبيه؛ سيظهر العدد على عنوان اللوحة.";return}
+  Notification.requestPermission().then(function(p){m.textContent=p==="granted"?"فُعّل التنبيه ما دامت اللوحة مفتوحة.":"لم يُفعّل التنبيه؛ سيظهر العدد على عنوان اللوحة."});
+};
+document.getElementById("createExec").onclick=createExec;
+document.getElementById("issue1").onclick=function(){issueCodes(1)};
+document.getElementById("issue10").onclick=function(){issueCodes(10)};
+document.getElementById("openGhiras").onclick=function(e){e.preventDefault();location.href="index"+".html"};
+document.getElementById("close").onclick=function(){token=null;myRole=null;pendingSeen=null;document.title="لوحة تحكم غراس";if(pollTimer)clearInterval(pollTimer);document.getElementById("panel").className="hidden";document.getElementById("gate").className="";document.getElementById("gateMsg").textContent=""};
+</script>
+</body>
+</html>
